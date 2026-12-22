@@ -102,11 +102,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
           // Update Buttons within this card
           tabBtns.forEach((b) => {
-            b.classList.remove("active", "text-blue-500", "bg-white/40");
-            b.classList.add("text-slate-500");
+            b.classList.toggle("active", b === btn);
+            b.setAttribute("aria-pressed", String(b === btn));
           });
-          btn.classList.add("active");
-          btn.classList.remove("text-slate-500");
 
           // Update Content within this card
           tabContents.forEach((content) => {

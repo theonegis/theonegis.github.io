@@ -1,48 +1,24 @@
 <!-- Section: Students -->
 <section id="students" class="scroll-mt-32">
-    <div class="glass-card overflow-hidden">
-        <div class="flex items-center space-x-4 border-b">
-            <div class="w-12 h-12 rounded-lg bg-emerald-500/10 flex items-center justify-center border border-emerald-200">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
-                </svg>
+    <div class="glass-card tab-card overflow-hidden">
+        <div class="panel-header">
+            <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 rounded-lg bg-emerald-500/10 flex items-center justify-center border border-emerald-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                </div>
+                <h2 class="text-3xl font-bold text-slate-900">学生培养</h2>
             </div>
-            <h2 class="text-3xl font-bold text-slate-900">学生培养</h2>
+            <div class="panel-tabs">
+                <button data-tab="students-list" class="tab-btn active" aria-controls="tab-students-list" aria-pressed="true">学生列表</button>
+                <button data-tab="students-pubs" class="tab-btn" aria-controls="tab-students-pubs" aria-pressed="false">论文发表</button>
+                <button data-tab="students-awards" class="tab-btn" aria-controls="tab-students-awards" aria-pressed="false">竞赛奖励</button>
+                <button data-tab="students-teaching" class="tab-btn" aria-controls="tab-students-teaching" aria-pressed="false">授课信息</button>
+            </div>
         </div>
-
-        <div
-            class="flex flex-col md:flex-row tab-card">
-            <!-- Sidebar Navigation -->
-            <div class="w-full md:w-64 bg-white/20 backdrop-blur-md border-r border-white/40 p-4 space-y-2">
-                <button data-tab="students-list" class="tab-btn active w-full text-left px-4 py-3 rounded-lg flex items-center space-x-3 transition-all duration-200 hover:bg-white/40">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
-                    </svg>
-                    <span class="font-medium text-slate-700">学生列表</span>
-                </button>
-                <button data-tab="students-pubs" class="tab-btn w-full text-left px-4 py-3 rounded-lg flex items-center space-x-3 transition-all duration-200 hover:bg-white/40">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                    </svg>
-                    <span class="font-medium text-slate-700">论文发表</span>
-                </button>
-                <button data-tab="students-awards" class="tab-btn w-full text-left px-4 py-3 rounded-lg flex items-center space-x-3 transition-all duration-200 hover:bg-white/40">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
-                    </svg>
-                    <span class="font-medium text-slate-700">竞赛奖励</span>
-                </button>
-                <button data-tab="students-teaching" class="tab-btn w-full text-left px-4 py-3 rounded-lg flex items-center space-x-3 transition-all duration-200 hover:bg-white/40">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-purple-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
-                    </svg>
-                    <span class="font-medium text-slate-700">授课信息</span>
-                </button>
-            </div>
-
-            <!-- Content Area -->
-            <div
-                class="flex-1 bg-white/10 backdrop-blur-sm p-6 md:p-8">
+        <div class="panel-body">
+            <div>
                 <!-- Student List Tab -->
                 <div id="tab-students-list" class="tab-content block space-y-8">
 
@@ -72,7 +48,7 @@
                         <div class="space-y-4">
                             <div>
                                 <h5 class="text-md font-semibold text-blue-600 mb-3">博士研究生</h5>
-                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                <div class="alumni grid grid-cols-1 md:grid-cols-2 gap-3">
                                     <div class="p-4 rounded-lg bg-white/40 border border-white/60">
                                         <p class="text-slate-800 font-medium">谭竹婷
                                             <span class="text-sm text-slate-500 ml-2">（高校）</span>
@@ -82,7 +58,7 @@
                             </div>
                             <div>
                                 <h5 class="text-md font-semibold text-emerald-600 mb-3">硕士研究生</h5>
-                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                <div class="alumni grid grid-cols-1 md:grid-cols-2 gap-3">
                                     <div class="p-4 rounded-lg bg-white/40 border border-white/60">
                                         <p class="text-slate-800 font-medium">李一民
                                             <span class="text-sm text-slate-500 ml-2">（省事业单位）</span>
@@ -142,7 +118,7 @@
                     <div class="space-y-6">
                         <div>
                             <h4 class="text-lg font-bold text-blue-600 mb-3">本科生课程</h4>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div class="alumni grid grid-cols-1 md:grid-cols-2 gap-3">
                                 <div class="p-4 rounded-lg bg-white/40 border border-white/60">
                                     <p class="text-slate-800 font-medium">时空大数据与人工智能</p>
                                 </div>
@@ -153,7 +129,7 @@
                         </div>
                         <div>
                             <h4 class="text-lg font-bold text-purple-600 mb-3">研究生课程</h4>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div class="alumni grid grid-cols-1 md:grid-cols-2 gap-3">
                                 <div class="p-4 rounded-lg bg-white/40 border border-white/60">
                                     <p class="text-slate-800 font-medium">GIS程序设计与开发</p>
                                 </div>

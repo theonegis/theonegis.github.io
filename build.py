@@ -60,10 +60,10 @@ def render_publications(papers, roster=None):
         labels = sorted(groups, key=lambda key: (key == '网络首发', key), reverse=True)
     for label in labels:
         group = groups[label]
-        lines.append(f'<h4 class="paper-group">{escape(label)}</h4>')
+        lines.append(f'<div class="paper-group"><h4>{escape(label)}</h4>')
         lines.append('<ol class="papers">')
         lines.extend('    ' + render_paper(p, students) for p in group)
-        lines.append('</ol>')
+        lines.append('</ol></div>')
     return '\n                    '.join(lines)
 
 
