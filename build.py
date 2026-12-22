@@ -51,7 +51,7 @@ def render_publications(papers, roster=None):
         groups.setdefault(label, []).append(paper)
 
     note = '近五年学生发表论文' if students else '近五年第一/通讯作者'
-    lines = [f'<p class="text-sm text-slate-600">（{note}）</p>']
+    lines = [f'<p class="paper-scope">{note}</p>']
     if students:
         # Follow the roster, then include first authors outside the graduate list.
         labels = [name for name in roster if name in groups]

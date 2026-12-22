@@ -245,6 +245,7 @@ section > .glass-card {
 
 /* Research years and student names share the same heading style. */
 .paper p { text-wrap: pretty; color: var(--muted); font-size: .88rem; line-height: 1.65; }
+.paper-scope { font-size: 1rem; font-weight: 500; color: var(--accent); }
 .paper-group {
   display: grid;
   grid-template-columns: 7rem minmax(0, 1fr);
