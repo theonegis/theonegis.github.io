@@ -21,8 +21,6 @@ def render_paper(paper, students):
     journal = escape(paper['journal'])
     detail = f'{paper["year"]}, {escape(paper["citation"])}'
     credit = ''
-    if students and english:
-        credit = f'<span class="first-author">第一作者：{escape(paper["student"])}</span>'
     if students and paper.get('undergraduate'):
         credit = '<span class="first-author">本科生第一作者</span>'
     return (
