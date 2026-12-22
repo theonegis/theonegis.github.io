@@ -52,16 +52,16 @@ def render_publications(papers, roster=None):
             label = '网络首发' if paper.get('in_press') else str(paper['year'])
         groups.setdefault(label, []).append(paper)
 
+    note = '近五年学生发表论文' if students else '近五年第一/通讯作者'
+    lines = [
+        '<h3>论文发表<small class="inline-block text-sm font-normal text-slate-600">'
+        f'（{note}）</small></h3>'
+    ]
     if students:
-        lines = ['<h3>学生论文发表</h3>']
         # Follow the roster, then include first authors outside the graduate list.
         labels = [name for name in roster if name in groups]
         labels.extend(name for name in groups if name not in roster)
     else:
-        lines = [
-            '<h3>论文发表<small class="inline-block text-sm font-normal text-slate-600">'
-            '（近五年第一/通讯作者）</small></h3>'
-        ]
         labels = sorted(groups, key=lambda key: (key == '网络首发', key), reverse=True)
     for label in labels:
         group = groups[label]
