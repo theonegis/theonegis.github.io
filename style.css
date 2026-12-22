@@ -149,7 +149,6 @@ section > .glass-card {
 .tab-card .tab-btn.active { background: #e1edff; color: var(--accent); }
 .tab-btn.active span { font-weight: 600; }
 .tab-content { overflow-wrap: anywhere; }
-.tab-content > h3 { font-weight: 700; font-size: 1.22rem; line-height: 1.5; }
 .tab-content .text-slate-400 { color: #5c7089; }
 .tab-content .justify-between { flex-wrap: wrap; gap: .4rem; }
 .tab-content .justify-between > span { white-space: nowrap; }
@@ -182,7 +181,6 @@ section > .glass-card {
 .paper { padding: 1.1rem 0; }
 .paper + .paper { border-top: 1px solid #eaf0f6; }
 .paper a { color: #142e4a; font-weight: 600; line-height: 1.5; }
-.paper a::after { content: " ↗"; color: var(--accent); font-size: .86em; }
 .paper a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .paper p:first-of-type { margin: .4rem 0 .2rem; }
 .paper strong { color: #134e99; white-space: nowrap; }
