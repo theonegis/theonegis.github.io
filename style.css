@@ -166,10 +166,9 @@ section > .glass-card {
 .cohorts dt { font-weight: 600; color: #08796e; }
 .cohorts dd { min-width: 3em; }
 
-/* Year groups are shared by both lists. */
-.paper-scope { margin: .45rem 0 .2rem; font-size: .95rem; color: #29425c; }
-.paper-note, .paper p { text-wrap: pretty; color: var(--muted); font-size: .88rem; line-height: 1.65; }
-.paper-year {
+/* Research years and student names share the same heading style. */
+.paper p { text-wrap: pretty; color: var(--muted); font-size: .88rem; line-height: 1.65; }
+.paper-group {
   display: flex;
   align-items: center;
   gap: .8rem;
@@ -179,7 +178,7 @@ section > .glass-card {
   font-weight: 700;
 }
 
-.paper-year::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.paper-group::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .paper { padding: 1.1rem 0; }
 .paper + .paper { border-top: 1px solid #eaf0f6; }
 .paper a { color: #142e4a; font-weight: 600; line-height: 1.5; }
@@ -231,8 +230,6 @@ section > .glass-card {
   .tab-card .tab-btn span { margin: 0; }
   .cohorts > div { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem .35rem; }
   .cohorts dt { grid-column: 1 / -1; font-size: .88rem; }
-  .paper-scope { font-size: .88rem; text-wrap: balance; }
-  .paper-note { font-size: .8rem; }
   .glass-card { overflow-wrap: anywhere; }
   #admissions .md\:self-center.p-6 { padding: .9rem; }
 }

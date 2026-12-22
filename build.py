@@ -1,7 +1,6 @@
 import json
 import re
 from html import escape
-from itertools import groupby
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -34,8 +33,9 @@ def render_paper(paper, students):
     )
 
 
-def render_publications(papers, students=False):
-    selected = []
+def render_publications(papers, roster=None):
+    students = roster is not None
+    groups = {}
     for paper in papers:
         if not YEAR_MIN <= paper['online_year'] <= YEAR_MAX:
             continue
@@ -45,24 +45,27 @@ def render_publications(papers, students=False):
         if students:
             if not (paper['corresponding'] and paper.get('student')):
                 continue
-        elif not (paper['corresponding'] or paper['authors'].startswith(name)):
-            continue
-        selected.append(paper)
+            label = paper['student']
+        else:
+            if not (paper['corresponding'] or paper['authors'].startswith(name)):
+                continue
+            label = '网络首发' if paper.get('in_press') else str(paper['year'])
+        groups.setdefault(label, []).append(paper)
 
     if students:
-        lines = [
-            '<h3>学生论文发表</h3>',
-            f'<p class="paper-scope">学生第一作者，谭振宇通讯作者 · 期刊论文{len(selected)}篇</p>',
-            f'<p class="paper-note">收录{YEAR_MIN}—{YEAR_MAX}年网络首发的论文，按正式出版年份排列。</p>',
-        ]
+        lines = ['<h3>学生论文发表</h3>']
+        # Follow the roster, then include first authors outside the graduate list.
+        labels = [name for name in roster if name in groups]
+        labels.extend(name for name in groups if name not in roster)
     else:
         lines = [
             '<h3>论文发表<small class="inline-block text-sm font-normal text-slate-600">'
             '（近五年第一/通讯作者）</small></h3>'
         ]
-    selected.sort(key=lambda p: p['year'], reverse=True)
-    for year, group in groupby(selected, key=lambda p: '网络首发' if p.get('in_press') else p['year']):
-        lines.append(f'<h4 class="paper-year">{year}</h4>')
+        labels = sorted(groups, key=lambda key: (key == '网络首发', key), reverse=True)
+    for label in labels:
+        group = groups[label]
+        lines.append(f'<h4 class="paper-group">{escape(label)}</h4>')
         lines.append('<ol class="papers">')
         lines.extend('    ' + render_paper(p, students) for p in group)
         lines.append('</ol>')
@@ -81,7 +84,11 @@ def build_homepage():
             marker = f'<!-- {section_id}-publications -->'
             if section.count(marker) != 1:
                 raise ValueError(f'Expected one {marker}')
-            section = section.replace(marker, render_publications(papers, section_id == 'students'))
+            roster = None
+            if section_id == 'students':
+                student_list = section.split('id="tab-students-list"')[1].split('id="tab-students-pubs"')[0]
+                roster = re.findall(r'<(?:dd|p)\b[^>]*>\s*([^<\s]+)', student_list)
+            section = section.replace(marker, render_publications(papers, roster))
         pattern = rf'(<div id="section-{section_id}"[^>]*>)\s*</div>'
         content, count = re.subn(pattern, lambda m: m[1] + section + '</div>', content)
         if count != 1:
