@@ -138,11 +138,11 @@ section > .glass-card {
 .panel-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   padding: 1.2rem 2rem;
   border-bottom: 1px solid var(--line);
 }
 
+.tab-card .panel-header { justify-content: space-between; }
 .panel-header .w-12 { width: 2.65rem; height: 2.65rem; border-radius: .8rem; }
 .panel-tabs {
   display: flex;
@@ -240,11 +240,11 @@ p + .paper-group { margin-top: 1rem; }
   .topics, .profile-meta { justify-content: center; gap: .25rem .75rem; }
   .topics { font-size: .82rem; margin: 1rem 0; }
   .profile-meta > span:last-child { border: 0; padding: 0; }
-  section > .glass-card, .panel-body { padding: 1.25rem; }
-  section > .glass-card:has(.tab-btn) { padding: 0; }
+  .panel-body { padding: 1.25rem; }
   .glass-card h2 { font-size: 1.25rem; }
   .glass-card .w-12 { width: 2.5rem; height: 2.5rem; }
-  .panel-header { flex-direction: column; align-items: stretch; padding: 1.15rem 1rem 0; gap: 1rem; border: 0; }
+  .panel-header { padding: 1.15rem 1rem; }
+  .tab-card .panel-header { flex-direction: column; align-items: stretch; padding: 1.15rem 1rem 0; gap: 1rem; border: 0; }
   .panel-tabs .tab-btn { flex: 1; padding: .65rem 0; font-size: clamp(.75rem, 3.55vw, .93rem); }
   .projects { grid-template-columns: 1fr; }
   .projects > div { padding: .9rem; }
