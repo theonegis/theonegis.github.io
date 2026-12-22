@@ -1,34 +1,20 @@
-<!-- Profile Header -->
-<div class="flex flex-col items-center justify-center text-center space-y-8 mb-16">
-    <div class="relative group">
-        <div
-            class="absolute -inset-1 bg-gradient-to-r from-blue-400 to-emerald-400 rounded-full blur opacity-20 group-hover:opacity-40 transition duration-1000">
-        </div>
-        <div class="relative w-32 h-32 md:w-48 md:h-48 rounded-full overflow-hidden border-4 border-white shadow-2xl">
-            <img src="resources/me.jpg" alt="Profile" class="w-full h-full object-cover">
+<header class="profile">
+    <img class="portrait" src="resources/me.jpg" alt="谭振宇" width="208" height="208">
+    <div>
+        <h1>谭振宇 <span lang="en">Zhenyu Tan</span></h1>
+        <p class="affiliation">西北大学城市与环境学院副教授</p>
+        <p class="supervision">硕士/博士研究生导师<span>（招收地图学与地理信息系统学硕，<wbr>环境工程专硕，<wbr>地理学博士）</span></p>
+        <ul class="topics">
+            <li>地学大数据与人工智能</li>
+            <li>遥感水环境监测</li>
+            <li>GIS系统研发与应用</li>
+        </ul>
+        <div class="profile-meta">
+            <span>最后更新时间：<time datetime="2026-12-22">2026年12月22日</time></span>
+            <span>您是自2026年5月6日以来的第<span id="busuanzi_site_pv">…</span>位访客</span>
         </div>
     </div>
-    <div class="space-y-4">
-        <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-slate-900">
-            谭振宇&nbsp;&nbsp;<span class="text-blue-500 font-light">Zhenyu Tan</span>
-        </h1>
-        <p class="text-lg md:text-xl text-slate-600 max-w-2xl font-light">
-            西北大学城市与环境学院副教授&nbsp;&nbsp;&nbsp;地理信息系统/资源与环境专业硕士生导师
-        </p>
-        <div class="flex flex-wrap justify-center gap-4 pt-4">
-            <span
-                class="glass-tag px-4 py-1.5 rounded-lg text-xs font-bold border border-blue-100 uppercase tracking-widest text-blue-600 bg-blue-100/50">地学大数据与人工智能</span>
-            <span
-                class="glass-tag px-4 py-1.5 rounded-lg text-xs font-bold border border-emerald-100 uppercase tracking-widest text-emerald-600 bg-emerald-100/50">遥感水环境监测</span>
-            <span
-                class="glass-tag px-4 py-1.5 rounded-lg text-xs font-bold border border-blue-100 uppercase tracking-widest text-blue-600 bg-blue-100/50">GIS系统研发与应用</span>
-        </div>
-        <p class="text-sm md:text-base text-slate-400 max-w-2xl font-light text-center">
-            <span>最后更新时间：2026年1月30日</span><span class="mx-2">|</span>
-            <span>您是自2026年5月6日以来的第<span id="busuanzi_site_pv"><i class="fa fa-spinner fa-spin"></i></span>位访客</span>
-        </p>
-    </div>
-</div>
+</header>
 
 <!-- Sidebar Layout Card for Personal Info -->
 <section id="info" class="scroll-mt-32">
@@ -84,7 +70,7 @@
                 <!-- Bio Tab -->
                 <div id="tab-profile-bio" class="tab-content block space-y-6">
                     <h3 class="text-2xl font-bold text-slate-900 border-b border-slate-200 pb-4 mb-6">个人简介</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-slate-700">
+                    <div class="grid gap-6 text-slate-700">
                         <div class="space-y-2">
                             <p><span class="font-bold text-slate-900">姓名：</span>谭振宇</p>
                             <p><span class="font-bold text-slate-900">学历：</span>工学博士</p>
@@ -92,7 +78,7 @@
                             <p><span class="font-bold text-slate-900">邮箱：</span><a href="mailto:tanzhenyu@nwu.edu.cn"
                                     class="text-blue-600 hover:underline">tanzhenyu@nwu.edu.cn</a></p>
                         </div>
-                        <div class="md:col-span-2">
+                        <div>
                             <p><span class="font-bold text-slate-900">研究方向：</span>多源数据融合、湖泊水色遥感、时空大数据与人工智能、GIS系统设计与开发
                             </p>
                         </div>
@@ -184,4 +170,5 @@
                 </div>
             </div>
         </div>
+    </div>
 </section>

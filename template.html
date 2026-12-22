@@ -22,19 +22,22 @@
     <script src="//cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.min.js" defer></script>
     <script src="//cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.abbr.min.js" defer></script>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdn.coolcdn.cn/static/font-awesome/7.0.0/css/all.min.css">
 </head>
 
-<body class="bg-blue-50 text-slate-900 selection:bg-blue-500/20 overflow-x-hidden">
+<body class="text-slate-900 selection:bg-blue-500/20 overflow-x-hidden">
 
-    <!-- Nature Background Gradient -->
-    <div class="fixed inset-0 -z-10 bg-gradient-to-b from-blue-300 via-white to-green-300 opacity-80"></div>
-    <div class="fixed inset-0 -z-10 bg-white/20"></div>
+    <div class="terrain" aria-hidden="true"></div>
 
     <!-- Navigation Bar -->
-    <div class="fixed top-6 left-0 right-0 z-50 flex justify-center px-6">
+    <div class="fixed top-4 left-0 right-0 z-50 flex justify-center px-4">
         <nav class="w-full max-w-5xl navbar-glass flex items-center justify-between px-6 py-4 rounded-lg">
-            <div class="text-xl font-bold tracking-tight text-blue-600">谭振宇的个人主页</div>
+            <div class="brand">
+                <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 11 16 4l14 7-14 7z" fill="#dceeff"/>
+                    <path d="m2 16 14 7 14-7m-28 5 14 7 14-7"/>
+                </svg>
+                谭振宇的个人主页
+            </div>
             <div class="hidden lg:flex space-x-6 text-sm font-medium">
                 <a href="#info" class="nav-link">个人简介</a>
                 <a href="#research" class="nav-link">科学研究</a>
@@ -46,7 +49,7 @@
                 </span>
             </div>
             <!-- Mobile Menu Toggle -->
-            <button id="mobile-menu-toggle"
+            <button id="mobile-menu-toggle" aria-label="打开导航" aria-controls="mobile-menu" aria-expanded="false"
                 class="lg:hidden glass p-2 rounded-lg border border-white/50 text-slate-700">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
                     stroke="currentColor">
@@ -59,7 +62,7 @@
     <!-- Mobile Menu Overlay -->
     <div id="mobile-menu"
         class="hidden fixed inset-0 z-[60] bg-white/75 backdrop-blur-lg lg:bg-white/80 lg:backdrop-blur-2xl flex-col items-center justify-center space-y-8 text-2xl font-bold text-slate-900">
-        <button id="mobile-menu-close" class="absolute top-8 right-8 p-2 text-slate-500">
+        <button id="mobile-menu-close" aria-label="关闭导航" class="absolute top-8 right-8 p-2 text-slate-500">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24"
                 stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -74,17 +77,17 @@
     </div>
 
     <!-- Main Content -->
-    <main id="main-content" class="container mx-auto px-6 pt-32 pb-20 max-w-5xl space-y-16">
+    <main id="main-content" class="mx-auto px-4 md:px-6 pt-24 max-w-5xl space-y-10">
         <!-- Sections will be loaded here -->
         <div id="section-info"></div>
-        <div id="section-research" class="mt-16"></div>
-        <div id="section-students" class="mt-16"></div>
-        <div id="section-admissions" class="mt-16"></div>
-        <div id="section-social" class="mt-16"></div>
-        <div id="section-english" class="mt-16"></div>
+        <div id="section-research"></div>
+        <div id="section-students"></div>
+        <div id="section-admissions"></div>
+        <div id="section-social"></div>
+        <div id="section-english"></div>
     </main>
 
-    <footer class="py-10 text-center text-slate-400 text-sm border-t border-slate-200 bg-white/10 backdrop-blur">
+    <footer class="site-footer text-sm">
         <p>&copy;&nbsp;<span id="current-year"></span>&nbsp;&nbsp;谭振宇&nbsp;个人主页&nbsp;&nbsp;版权所有</p>
     </footer>
 

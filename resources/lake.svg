@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 380" fill="none">
+  <defs>
+    <linearGradient id="water" x1="0" y1="1" x2=".9" y2=".2">
+      <stop stop-color="#91dacf"/>
+      <stop offset=".45" stop-color="#5cb8c9"/>
+      <stop offset="1" stop-color="#6da9e2"/>
+    </linearGradient>
+    <linearGradient id="fade">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".14" stop-color="white"/>
+      <stop offset=".8" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="edges"><rect width="1080" height="380" fill="url(#fade)"/></mask>
+    <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M0 80V0H80" stroke="#44829b" stroke-width=".8" opacity=".3"/>
+      <path d="M0 6V0H6M74 0H80V6M80 74V80H74M6 80H0V74" stroke="#44829b" opacity=".55"/>
+    </pattern>
+    <path id="shore" d="M-26 390Q154 314 205 326T314 290C346 248 391 273 428 242S439 170 500 164 569 189 627 143 710 106 754 126 785 190 817 201 946 176 1110 235"/>
+    <g id="banks">
+      <use href="#shore"/>
+      <use href="#shore" transform="translate(0 -10)"/>
+      <use href="#shore" transform="translate(0 -20)"/>
+      <use href="#shore" transform="translate(0 -30)"/>
+    </g>
+  </defs>
+  <g mask="url(#edges)">
+  <g stroke="#619fa2" opacity=".33">
+    <use href="#banks"/>
+    <use href="#banks" transform="translate(0 -40)"/>
+    <use href="#banks" transform="translate(0 -80)"/>
+    <use href="#banks" transform="translate(0 -120)"/>
+  </g>
+  <g stroke="#619fa2" opacity=".33">
+    <path id="south" d="M68 482Q180 389 330 373T550 318 739 331 913 283 1110 302"/>
+    <use href="#south" y="12"/><use href="#south" y="24"/><use href="#south" y="36"/>
+    <use href="#south" y="48"/><use href="#south" y="60"/><use href="#south" y="72"/>
+  </g>
+  <g stroke="#56b4c2" stroke-linecap="round">
+    <path d="M0 143Q65 112 123 151T239 191 340 227 436 256 496 248M729 265C737 339 849 277 868 335S928 338 966 396" stroke-width="5"/>
+    <path d="M206 49Q180 130 241 145T304 206M17 234Q77 183 143 221T270 198M353 400Q358 331 424 319T508 271M270 386Q261 326 357 294T422 253M557 203Q552 101 617 96T709 15M759 210Q807 131 850 144T952 93" stroke-width="2.2"/>
+  </g>
+  <path fill="url(#water)" stroke="#529fc9" d="M340 309l51-35 58-22-12-11 21-1 20-17 18-4-6-15 19-17 26-2 20 10 31-3 6-10 25-1 38-22 7-13 48-9 16 8 30 3-7 14 17 17-8 12 35 23 44 10-9 7 39-4 21 9-46 7-22 13-28 3-22 16-19 22-35-6-22-16-27-6-19 10-40 2-30 14-29-4-23 7-19-7-24 5 21-18 5-10-22 5-15-10-18 10-31-2-18 12-33 4Z"/>
+  <path fill="#addfde" d="M403 283l72-29 7-25 38-33 41 12 28-5 46-16-8 13-47 22-25-2-17 13-12 27-30 4-18-8Zm285-21 30 4 38-26 48 1-39 9-24 21-29 7Z"/>
+  <path fill="#e5f5f3" d="M560 253l17-22 19 3 15-8-10 15Zm98-53 12-10 18 6-12 6Zm-9 47 15-8 15 5-6 5Z"/>
+  <path fill="url(#grid)" d="M0 0H1080V380H0Z"/>
+  </g>
+</svg>

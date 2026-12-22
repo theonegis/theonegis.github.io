@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" fill="none">
+  <defs>
+    <linearGradient id="track">
+      <stop stop-color="#377cba" stop-opacity="0"/>
+      <stop offset=".32" stop-color="#377cba"/>
+      <stop offset=".82" stop-color="#3788a6"/>
+      <stop offset="1" stop-color="#3788a6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="blue" x2="0" y2="1">
+      <stop stop-color="#549ce2"/>
+      <stop offset="1" stop-color="#356daa"/>
+    </linearGradient>
+    <linearGradient id="scan" x2="0" y2="1">
+      <stop stop-color="#4ba8cf" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#4ba8cf" stop-opacity="0"/>
+    </linearGradient>
+    <g id="panel" stroke="#326fa7">
+      <path d="M12 0H31" stroke-width="4"/>
+      <rect x="26" y="-13" width="56" height="26" rx="1.5" fill="url(#blue)"/>
+      <path d="M40-13v26m14-26v26m14-26v26M26 0h56" stroke="#d5ecff" stroke-width="1.1"/>
+    </g>
+    <clipPath id="earth">
+      <circle cx="814" cy="714" r="556"/>
+    </clipPath>
+  </defs>
+  <!-- Graticule near the horizon -->
+  <g stroke="#4088bb" stroke-width="1" opacity=".24">
+    <circle cx="814" cy="714" r="556"/>
+    <circle cx="814" cy="714" r="564" opacity=".45"/>
+    <g clip-path="url(#earth)" transform="rotate(-17 814 714)">
+      <path d="M814 158v1112"/>
+      <ellipse cx="814" cy="714" rx="140" ry="556"/>
+      <ellipse cx="814" cy="714" rx="275" ry="556"/>
+      <ellipse cx="814" cy="714" rx="398" ry="556"/>
+      <ellipse cx="814" cy="714" rx="488" ry="556"/>
+      <path d="M170 108Q814 280 1458 108M170 177Q814 349 1458 177M170 265Q814 437 1458 265M170 374Q814 546 1458 374"/>
+    </g>
+  </g>
+  <path d="M0 244Q480-6 1172 202" stroke="url(#track)" stroke-width="1.5" stroke-dasharray="6 7"/>
+  <path d="M180 470Q570 69 1120 38" stroke="url(#track)" opacity=".52"/>
+  <g fill="#5b9ecc" stroke="#f3fbff" stroke-width="2">
+    <circle cx="620" cy="154" r="4"/>
+    <circle cx="895" cy="133" r="5"/>
+  </g>
+  <!-- Earth observation satellite -->
+  <g transform="translate(386 119) rotate(-27)" stroke="#285e90" stroke-linejoin="round" stroke-width="1.6">
+    <path d="M-6 34-52 157H52L6 34" stroke="none" fill="url(#scan)"/>
+    <use href="#panel"/><use href="#panel" transform="scale(-1 1)"/>
+    <path d="M-13-16v-8H9v8M-3-24v-10" fill="#88bfdf"/>
+    <path d="M-14-36Q-4-21 7-36Z" fill="#f4fbff"/>
+    <path d="M-17-17H12L18-11V17H-12L-17 12Z" fill="#f8fcff"/>
+    <path d="M12-17l6 6V17l-6-6Z" fill="#71afda"/>
+    <path d="M12 11l6 6H-12l-5-6Z" fill="#a5cdeb"/>
+    <path d="M-11-11H6V4h-17Z" fill="#8cbee2"/>
+    <path d="M-8-8H3m-11 4H3m-11 4H3" stroke="#e3f3fd"/>
+    <path d="M-11 17h22l-4 9H-7Z" fill="#4f8dc0"/>
+    <path d="M-7 26H7l2 7H-9Z" fill="#edfaff"/>
+    <ellipse cy="33" rx="9" ry="2.5" fill="#235d9f"/>
+  </g>
+</svg>

@@ -60,7 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
               100;
             window.scrollTo({
               top: targetTop,
-              behavior: "smooth",
+              behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
             });
             // If mobile, close menu
             if (mobileMenu && !mobileMenu.classList.contains("hidden")) {
@@ -81,11 +81,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const mobileMenu = document.getElementById("mobile-menu");
 
   const toggleMenu = () => {
-    if (mobileMenu) {
-        mobileMenu.classList.toggle("hidden");
-        mobileMenu.classList.toggle("flex");
-        document.body.classList.toggle("overflow-hidden");
-    }
+    const open = mobileMenu.classList.toggle("flex");
+    mobileMenu.classList.toggle("hidden", !open);
+    menuToggle.setAttribute("aria-expanded", String(open));
+    document.body.classList.toggle("overflow-hidden", open);
+    (open ? menuClose : menuToggle).focus({ preventScroll: true });
   };
 
   // Tab Switching Logic (Scoped to each card)
@@ -134,6 +134,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   menuToggle?.addEventListener("click", toggleMenu);
   menuClose?.addEventListener("click", toggleMenu);
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && mobileMenu.classList.contains("flex")) {
+      toggleMenu();
+    }
+  });
 
   // Initialize UI immediately for static content
   initUI();

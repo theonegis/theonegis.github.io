@@ -22,19 +22,22 @@
     <script src="//cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.min.js" defer></script>
     <script src="//cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.abbr.min.js" defer></script>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdn.coolcdn.cn/static/font-awesome/7.0.0/css/all.min.css">
 </head>
 
-<body class="bg-blue-50 text-slate-900 selection:bg-blue-500/20 overflow-x-hidden">
+<body class="text-slate-900 selection:bg-blue-500/20 overflow-x-hidden">
 
-    <!-- Nature Background Gradient -->
-    <div class="fixed inset-0 -z-10 bg-gradient-to-b from-blue-300 via-white to-green-300 opacity-80"></div>
-    <div class="fixed inset-0 -z-10 bg-white/20"></div>
+    <div class="terrain" aria-hidden="true"></div>
 
     <!-- Navigation Bar -->
-    <div class="fixed top-6 left-0 right-0 z-50 flex justify-center px-6">
+    <div class="fixed top-4 left-0 right-0 z-50 flex justify-center px-4">
         <nav class="w-full max-w-5xl navbar-glass flex items-center justify-between px-6 py-4 rounded-lg">
-            <div class="text-xl font-bold tracking-tight text-blue-600">谭振宇的个人主页</div>
+            <div class="brand">
+                <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 11 16 4l14 7-14 7z" fill="#dceeff"/>
+                    <path d="m2 16 14 7 14-7m-28 5 14 7 14-7"/>
+                </svg>
+                谭振宇的个人主页
+            </div>
             <div class="hidden lg:flex space-x-6 text-sm font-medium">
                 <a href="#info" class="nav-link">个人简介</a>
                 <a href="#research" class="nav-link">科学研究</a>
@@ -46,7 +49,7 @@
                 </span>
             </div>
             <!-- Mobile Menu Toggle -->
-            <button id="mobile-menu-toggle"
+            <button id="mobile-menu-toggle" aria-label="打开导航" aria-controls="mobile-menu" aria-expanded="false"
                 class="lg:hidden glass p-2 rounded-lg border border-white/50 text-slate-700">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
                     stroke="currentColor">
@@ -59,7 +62,7 @@
     <!-- Mobile Menu Overlay -->
     <div id="mobile-menu"
         class="hidden fixed inset-0 z-[60] bg-white/75 backdrop-blur-lg lg:bg-white/80 lg:backdrop-blur-2xl flex-col items-center justify-center space-y-8 text-2xl font-bold text-slate-900">
-        <button id="mobile-menu-close" class="absolute top-8 right-8 p-2 text-slate-500">
+        <button id="mobile-menu-close" aria-label="关闭导航" class="absolute top-8 right-8 p-2 text-slate-500">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24"
                 stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -74,39 +77,25 @@
     </div>
 
     <!-- Main Content -->
-    <main id="main-content" class="container mx-auto px-6 pt-32 pb-20 max-w-5xl space-y-16">
+    <main id="main-content" class="mx-auto px-4 md:px-6 pt-24 max-w-5xl space-y-10">
         <!-- Sections will be loaded here -->
-        <div id="section-info"><!-- Profile Header -->
-<div class="flex flex-col items-center justify-center text-center space-y-8 mb-16">
-    <div class="relative group">
-        <div
-            class="absolute -inset-1 bg-gradient-to-r from-blue-400 to-emerald-400 rounded-full blur opacity-20 group-hover:opacity-40 transition duration-1000">
-        </div>
-        <div class="relative w-32 h-32 md:w-48 md:h-48 rounded-full overflow-hidden border-4 border-white shadow-2xl">
-            <img src="resources/me.jpg" alt="Profile" class="w-full h-full object-cover">
+        <div id="section-info"><header class="profile">
+    <img class="portrait" src="resources/me.jpg" alt="谭振宇" width="208" height="208">
+    <div>
+        <h1>谭振宇 <span lang="en">Zhenyu Tan</span></h1>
+        <p class="affiliation">西北大学城市与环境学院副教授</p>
+        <p class="supervision">硕士/博士研究生导师<span>（招收地图学与地理信息系统学硕，<wbr>环境工程专硕，<wbr>地理学博士）</span></p>
+        <ul class="topics">
+            <li>地学大数据与人工智能</li>
+            <li>遥感水环境监测</li>
+            <li>GIS系统研发与应用</li>
+        </ul>
+        <div class="profile-meta">
+            <span>最后更新时间：<time datetime="2026-12-22">2026年12月22日</time></span>
+            <span>您是自2026年5月6日以来的第<span id="busuanzi_site_pv">…</span>位访客</span>
         </div>
     </div>
-    <div class="space-y-4">
-        <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-slate-900">
-            谭振宇&nbsp;&nbsp;<span class="text-blue-500 font-light">Zhenyu Tan</span>
-        </h1>
-        <p class="text-lg md:text-xl text-slate-600 max-w-2xl font-light">
-            西北大学城市与环境学院副教授&nbsp;&nbsp;&nbsp;地理信息系统/资源与环境专业硕士生导师
-        </p>
-        <div class="flex flex-wrap justify-center gap-4 pt-4">
-            <span
-                class="glass-tag px-4 py-1.5 rounded-lg text-xs font-bold border border-blue-100 uppercase tracking-widest text-blue-600 bg-blue-100/50">地学大数据与人工智能</span>
-            <span
-                class="glass-tag px-4 py-1.5 rounded-lg text-xs font-bold border border-emerald-100 uppercase tracking-widest text-emerald-600 bg-emerald-100/50">遥感水环境监测</span>
-            <span
-                class="glass-tag px-4 py-1.5 rounded-lg text-xs font-bold border border-blue-100 uppercase tracking-widest text-blue-600 bg-blue-100/50">GIS系统研发与应用</span>
-        </div>
-        <p class="text-sm md:text-base text-slate-400 max-w-2xl font-light text-center">
-            <span>最后更新时间：2026年1月30日</span><span class="mx-2">|</span>
-            <span>您是自2026年5月6日以来的第<span id="busuanzi_site_pv"><i class="fa fa-spinner fa-spin"></i></span>位访客</span>
-        </p>
-    </div>
-</div>
+</header>
 
 <!-- Sidebar Layout Card for Personal Info -->
 <section id="info" class="scroll-mt-32">
@@ -162,7 +151,7 @@
                 <!-- Bio Tab -->
                 <div id="tab-profile-bio" class="tab-content block space-y-6">
                     <h3 class="text-2xl font-bold text-slate-900 border-b border-slate-200 pb-4 mb-6">个人简介</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-slate-700">
+                    <div class="grid gap-6 text-slate-700">
                         <div class="space-y-2">
                             <p><span class="font-bold text-slate-900">姓名：</span>谭振宇</p>
                             <p><span class="font-bold text-slate-900">学历：</span>工学博士</p>
@@ -170,7 +159,7 @@
                             <p><span class="font-bold text-slate-900">邮箱：</span><a href="mailto:tanzhenyu@nwu.edu.cn"
                                     class="text-blue-600 hover:underline">tanzhenyu@nwu.edu.cn</a></p>
                         </div>
-                        <div class="md:col-span-2">
+                        <div>
                             <p><span class="font-bold text-slate-900">研究方向：</span>多源数据融合、湖泊水色遥感、时空大数据与人工智能、GIS系统设计与开发
                             </p>
                         </div>
@@ -262,8 +251,10 @@
                 </div>
             </div>
         </div>
-</section></div>
-        <div id="section-research" class="mt-16"><!-- Section: Research -->
+    </div>
+</section>
+</div>
+        <div id="section-research"><!-- Section: Research -->
 <section id="research" class="scroll-mt-32">
     <div
         class="glass-card rounded-lg border border-white/60 shadow-xl overflow-hidden scroll-mt-32">
@@ -355,186 +346,46 @@
                     </div>
                 </div>
 
-                <!-- Publications Tab -->
-                <div id="tab-res-pub" class="tab-content hidden space-y-6">
-                    <h3 class="text-2xl font-bold text-slate-900 border-b border-slate-200 pb-4 mb-6">论文发表（近5年，第一/通讯作者）
-                    </h3>
-                    <div
-                        class="space-y-4">
-                        <!-- 2025 -->
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60 hover:bg-white/60 transition-colors">
-                            <p class="text-slate-800 font-medium leading-relaxed">
-                                <span class="font-bold">Tan Z</span>,
-                                                                                                        Simis SG, Yang C, et al. Revealing two decades of chlorophyll-a dynamics in arid
-                                                                                                        oligotrophic lakes of Xinjiang, China using a deep recurrent approach.
-                                <span class="text-blue-600">Water Research</span>, 2025.</p>
-                            <div class="flex gap-2 mt-2">
-                                <span class="text-[10px] bg-blue-50 text-blue-600 px-1.5 py-0.5 rounded border border-blue-100 font-bold">Nature
-                                                                                                            Index</span>
-                                <span class="text-[10px] bg-emerald-50 text-emerald-600 px-1.5 py-0.5 rounded border border-emerald-100 font-bold">中科院一区
-                                                                                                            TOP</span>
-                            </div>
-                        </div>
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60 hover:bg-white/60 transition-colors">
-                            <p class="text-slate-800 font-medium leading-relaxed">He J,
-                                <span class="font-bold">Tan
-                                                                                                            Z</span>, Li J, et al. A multi-rule index to extract brine shrimp from satellite
-                                                                                                        imagery: a case study in Ebinur Lake, China.
-                                <span class="text-blue-600">Big Earth
-                                                                                                            Data</span>, 2025.</p>
-                            <div class="flex gap-2 mt-2">
-                                <span class="text-[10px] bg-emerald-50 text-emerald-600 px-1.5 py-0.5 rounded border border-emerald-100 font-bold">中科院一区
-                                                                                                            TOP</span>
-                            </div>
-                        </div>
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60 hover:bg-white/60 transition-colors">
-                            <p class="text-slate-800 font-medium leading-relaxed">Wang N,
-                                <span class="font-bold">Tan
-                                                                                                            Z</span>, Yang C, et al. A Deep Learning Approach for Extracting Cyanobacterial
-                                                                                                        Blooms in Eutrophic Lakes from Satellite Imagery.
-                                <span class="text-blue-600">IEEE
-                                                                                                            JSTARS</span>, 2025.</p>
-                            <div class="flex gap-2 mt-2">
-                                <span class="text-[10px] bg-blue-50 text-blue-600 px-1.5 py-0.5 rounded border border-blue-100 font-bold">中科院二区</span>
-                            </div>
-                        </div>
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60 hover:bg-white/60 transition-colors">
-                            <p class="text-slate-800 font-medium leading-relaxed">Tan Z,
-                                <span class="font-bold">Tan
-                                                                                                            Z</span>, Huan H, et al. Integration of Landsat and MODIS Imagery for Mapping 30-m
-                                                                                                        Cotton Cultivation Areas in Xinjiang, China from 2000 to 2020.
-                                <span class="text-blue-600">Chinese Geographical Science</span>, 2026.</p>
-                            <div class="flex gap-2 mt-2">
-                                <span class="text-[10px] bg-blue-50 text-blue-600 px-1.5 py-0.5 rounded border border-blue-100 font-bold">中科院二区</span>
-                            </div>
-                        </div>
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60 hover:bg-white/60 transition-colors">
-                            <p class="text-slate-800 font-medium leading-relaxed">Yang C,
-                                <span class="font-bold">Tan
-                                                                                                            Z</span>, Li Y, et al. Unlocking the Potential of Multi-source Satellites for
-                                                                                                        Harmonized Algal Bloom Detection in Plateau Lakes.
-                                <span class="text-blue-600">IEEE
-                                                                                                            GRSL</span>, 2025.</p>
-                            <div class="flex gap-2 mt-2">
-                                <span class="text-[10px] bg-blue-50 text-blue-600 px-1.5 py-0.5 rounded border border-blue-100 font-bold">中科院三区</span>
-                            </div>
-                        </div>
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60 hover:bg-white/60 transition-colors">
-                            <p class="text-slate-800 font-medium leading-relaxed">张凯然,
-                                <span class="font-bold">谭振宇</span>, 高美玲. 2002-2022年新疆大中型湖泊表面温度变化时空分析.
-                                <span class="text-blue-600">测绘地理信息</span>, 2025.</p>
-                            <div class="flex gap-2 mt-2">
-                                <span class="text-[10px] bg-slate-50 text-slate-600 px-1.5 py-0.5 rounded border border-slate-100 font-bold">CSCD
-                                                                                                            / 北大核心</span>
-                            </div>
-                        </div>
-                        <!-- 2024 -->
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60 hover:bg-white/60 transition-colors">
-                            <p class="text-slate-800 font-medium leading-relaxed">Tan Z,
-                                <span class="font-bold">Tan
-                                                                                                            Z</span>, Luo J, et al. Mapping 30-m cotton areas based on an automatic sample
-                                                                                                        selection and machine learning method.
-                                <span class="text-blue-600">Geo-Spatial
-                                                                                                            Information Science</span>, 2024.</p>
-                            <div class="flex gap-2 mt-2">
-                                <span class="text-[10px] bg-emerald-50 text-emerald-600 px-1.5 py-0.5 rounded border border-emerald-100 font-bold">中科院一区</span>
-                            </div>
-                        </div>
-                        <!-- 2023 -->
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60 hover:bg-white/60 transition-colors">
-                            <p class="text-slate-800 font-medium leading-relaxed">
-                                <span class="font-bold">Tan Z</span>,
-                                                                                                        Yang C, Qiu Y, et al. A three-step machine learning approach for algal bloom detection
-                                                                                                        using stationary RGB camera images.
-                                <span class="text-blue-600">IJAEOG</span>, 2023.</p>
-                            <div class="flex gap-2 mt-2">
-                                <span class="text-[10px] bg-emerald-50 text-emerald-600 px-1.5 py-0.5 rounded border border-emerald-100 font-bold">中科院一区
-                                                                                                            TOP</span>
-                            </div>
-                        </div>
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60 hover:bg-white/60 transition-colors">
-                            <p class="text-slate-800 font-medium leading-relaxed">Yang C,
-                                <span class="font-bold">Tan
-                                                                                                            Z</span>, Li Y, et al. A comparative analysis of machine learning methods for algal
-                                                                                                        Bloom detection using remote sensing images.
-                                <span class="text-blue-600">IEEE
-                                                                                                            JSTARS</span>, 2023.</p>
-                            <div class="flex gap-2 mt-2">
-                                <span class="text-[10px] bg-emerald-50 text-emerald-600 px-1.5 py-0.5 rounded border border-emerald-100 font-bold">中科院二区
-                                                                                                            TOP</span>
-                            </div>
-                        </div>
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60 hover:bg-white/60 transition-colors">
-                            <p class="text-slate-800 font-medium leading-relaxed">Li S, Xu L, Chen J, et al. Monitoring
-                                                                                                vegetation dynamics (2010-2020) in Shengnongjia Forestry District by a spatio-temporal
-                                                                                                reconstruction method.
-                                <span class="text-blue-600">EJRS</span>, 2023.</p>
-                            <div class="flex gap-2 mt-2">
-                                <span class="text-[10px] bg-blue-50 text-blue-600 px-1.5 py-0.5 rounded border border-blue-100 font-bold">中科院三区</span>
-                            </div>
-                        </div>
-                        <!-- 2022 -->
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60 hover:bg-white/60 transition-colors">
-                            <p class="text-slate-800 font-medium leading-relaxed">
-                                <span class="font-bold">Tan Z</span>,
-                                                                                                        Gao M, Yuan J, et al. A robust model for MODIS and Landsat image fusion considering
-                                                                                                        input noise.
-                                <span class="text-blue-600">IEEE TGRS</span>, 2022.</p>
-                            <div class="flex gap-2 mt-2">
-                                <span class="text-[10px] bg-emerald-50 text-emerald-600 px-1.5 py-0.5 rounded border border-emerald-100 font-bold">中科院一区
-                                                                                                            TOP</span>
-                            </div>
-                        </div>
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60 hover:bg-white/60 transition-colors">
-                            <p class="text-slate-800 font-medium leading-relaxed">
-                                <span class="font-bold">Tan Z</span>,
-                                                                                                        Cao Z, Shen M, et al. Remote estimation of water clarity and suspended particulate
-                                                                                                        matter in Qinghai Lake using MODIS images.
-                                <span class="text-blue-600">Remote
-                                                                                                            Sensing</span>, 2022.</p>
-                            <div class="flex gap-2 mt-2">
-                                <span class="text-[10px] bg-emerald-50 text-emerald-600 px-1.5 py-0.5 rounded border border-emerald-100 font-bold">中科院二区
-                                                                                                            TOP</span>
-                            </div>
-                        </div>
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60 hover:bg-white/60 transition-colors">
-                            <p class="text-slate-800 font-medium leading-relaxed">李一民,
-                                <span class="font-bold">谭振宇</span>, 杨辰, 等. 基于多源卫星的滇池藻华提取机器学习算法研究.
-                                <span class="text-blue-600">地球科学进展</span>, 2022.</p>
-                            <div class="flex gap-2 mt-2">
-                                <span class="text-[10px] bg-slate-50 text-slate-600 px-1.5 py-0.5 rounded border border-slate-100 font-bold">CSCD
-                                                                                                            / 北大核心</span>
-                            </div>
-                        </div>
-                        <!-- 2021 -->
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60 hover:bg-white/60 transition-colors">
-                            <p class="text-slate-800 font-medium leading-relaxed">Li X, Du Z, Huang Y,
-                                <span class="font-bold">Tan Z</span>. A deep translation (GAN) based change detection
-                                                                                                        network for optical and SAR remote sensing images.
-                                <span class="text-blue-600">ISPRS
-                                                                                                            Journal of P&RS</span>, 2021.</p>
-                            <div class="flex gap-2 mt-2">
-                                <span class="text-[10px] bg-red-50 text-red-600 px-1.5 py-0.5 rounded border border-red-100 font-bold">ESI
-                                                                                                            热点/高被引</span>
-                                <span class="text-[10px] bg-emerald-50 text-emerald-600 px-1.5 py-0.5 rounded border border-emerald-100 font-bold">中科院一区
-                                                                                                            TOP</span>
-                            </div>
-                        </div>
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60 hover:bg-white/60 transition-colors">
-                            <p class="text-slate-800 font-medium leading-relaxed">
-                                <span class="font-bold">Tan Z</span>,
-                                                                                                        Gao M, Li X, et al. A flexible reference-insensitive spatiotemporal fusion model for
-                                                                                                        remote sensing images using conditional GAN.
-                                <span class="text-blue-600">IEEE
-                                                                                                            TGRS</span>, 2021.</p>
-                            <div class="flex gap-2 mt-2">
-                                <span class="text-[10px] bg-red-50 text-red-600 px-1.5 py-0.5 rounded border border-red-100 font-bold">ESI
-                                                                                                            高被引</span>
-                                <span class="text-[10px] bg-emerald-50 text-emerald-600 px-1.5 py-0.5 rounded border border-emerald-100 font-bold">中科院一区
-                                                                                                            TOP</span>
-                            </div>
-                        </div>
-                    </div>
+                <div id="tab-res-pub" class="tab-content hidden">
+                    <h3>论文发表</h3>
+                    <p class="paper-scope">第一作者或通讯作者 · 期刊论文18篇</p>
+                    <p class="paper-note">收录2022—2026年网络首发的论文，按正式出版年份排列。</p>
+                    <h4 class="paper-year">网络首发</h4>
+                    <ol class="papers">
+                        <li class="paper"><div lang="zh-CN"><a href="https://jlakes.alljournals.cn/hpkx/article/abstract/HP266292" target="_blank" rel="noopener">多源遥感数据协同的2014-2025年滇池蓝藻水华监测</a><p>耿丹，王楠，谭竹婷，<strong>谭振宇</strong>，段洪涛</p><p><cite>湖泊科学</cite>, 2027, 39(3)（2026年9月18日网络首发）</p></div></li>
+                    </ol>
+                    <h4 class="paper-year">2026</h4>
+                    <ol class="papers">
+                        <li class="paper"><div lang="zh-CN"><a href="https://doi.org/10.12118/j.issn.1000-6060.2025.835" target="_blank" rel="noopener">2021—2023年新疆中北部典型湖泊水环境特征</a><p>刘家彤，杨辰，沈明，李均力，段洪涛，<strong>谭振宇</strong></p><p><cite>干旱区地理</cite>, 2026, 49(11): 2215–2228</p></div></li>
+                        <li class="paper"><div lang="en"><a href="https://doi.org/10.1109/jstars.2026.3715829" target="_blank" rel="noopener">Assessing the DINEOF Algorithm for Spatiotemporal Reconstruction of Multisource Remote Sensing Data in Inland Lakes: A Case Study of Lake Dianchi</a><p>Peixin Chen, <strong>Zhenyu Tan</strong>, Zhuting Tan, Zhigang Cao</p><p><cite>IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing</cite>, 2026, 19: 24670–24685</p></div></li>
+                        <li class="paper"><div lang="zh-CN"><a href="https://www.dqxxkx.cn/CN/abstract/article/1560-8999/77706" target="_blank" rel="noopener">Smart-QGIS：空间数据处理与制图智能体</a><p><strong>谭振宇</strong>，杨安平，马镇翼，高美玲，余琛</p><p><cite>地球信息科学学报</cite>, 2026, 28(4): 1007–1019</p></div></li>
+                        <li class="paper"><div lang="zh-CN"><a href="https://dxkj.cbpt.cnki.net/portal/journal/portal/client/paper/8c4200fe5d9a3cef4c7670ae17cfde82" target="_blank" rel="noopener">新人工智能背景下地理信息科学专业教学设计与实践</a><p><strong>谭振宇</strong>，高美玲，李星华，赵发珠，李书恒</p><p><cite>地理空间信息</cite>, 2026, 24(1): 122–125, 130</p></div></li>
+                        <li class="paper"><div lang="en"><a href="https://doi.org/10.1007/s11769-025-1588-0" target="_blank" rel="noopener">Integration of Landsat and MODIS Imagery for Mapping 30-m Cotton Cultivation Areas in Xinjiang, China from 2000 to 2020</a><p>Zhuting Tan, <strong>Zhenyu Tan</strong>, Hongtao Duan, Kaili Zhang</p><p><cite>Chinese Geographical Science</cite>, 2026, 36(1): 97–108</p></div></li>
+                    </ol>
+                    <h4 class="paper-year">2025</h4>
+                    <ol class="papers">
+                        <li class="paper"><div lang="en"><a href="https://doi.org/10.1016/j.watres.2025.124058" target="_blank" rel="noopener">Revealing two decades of chlorophyll-a dynamics in arid oligotrophic lakes of Xinjiang, China using a deep recurrent approach</a><p><strong>Zhenyu Tan</strong>, Stefan G.H. Simis, Chen Yang, Ming Shen, Junli Li, Hongtao Duan</p><p><cite>Water Research</cite>, 2025, 285: 124058</p></div></li>
+                        <li class="paper"><div lang="en"><a href="https://doi.org/10.1109/jstars.2025.3571766" target="_blank" rel="noopener">A Deep Learning Approach for Extracting Cyanobacterial Blooms in Eutrophic Lakes From Satellite Imagery</a><p>Nan Wang, <strong>Zhenyu Tan</strong>, Chen Yang, Jinge Ma, Hongtao Duan</p><p><cite>IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing</cite>, 2025, 18: 13719–13732</p></div></li>
+                        <li class="paper"><div lang="en"><a href="https://doi.org/10.1080/20964471.2025.2490407" target="_blank" rel="noopener">A multi-rule index to extract brine shrimp from satellite imagery: a case study in Ebinur Lake, China</a><p>Jingchen He, <strong>Zhenyu Tan</strong>, Junli Li, Bo Jiang, Hongtao Duan</p><p><cite>Big Earth Data</cite>, 2025, 9(2): 298–320</p></div></li>
+                        <li class="paper"><div lang="en"><a href="https://doi.org/10.1109/lgrs.2025.3554486" target="_blank" rel="noopener">Unlocking the Potential of Multisource Satellites for Harmonized Algal Bloom Detection in Plateau Lakes</a><p>Chen Yang, <strong>Zhenyu Tan</strong>, Yimin Li, Hongtao Duan</p><p><cite>IEEE Geoscience and Remote Sensing Letters</cite>, 2025, 22: 1–5</p></div></li>
+                        <li class="paper"><div lang="zh-CN"><a href="https://chxg.cbpt.cnki.net/portal/journal/portal/client/paper/feef7b9169b4b655293ac54f121141b6" target="_blank" rel="noopener">2002-2022年新疆大中型湖泊表面温度变化时空分析</a><p>张凯然，<strong>谭振宇</strong>，高美玲</p><p><cite>测绘地理信息</cite>, 2025, 50(2): 95–101</p></div></li>
+                    </ol>
+                    <h4 class="paper-year">2024</h4>
+                    <ol class="papers">
+                        <li class="paper"><div lang="en"><a href="https://doi.org/10.1080/10095020.2023.2275622" target="_blank" rel="noopener">Mapping 30-m cotton areas based on an automatic sample selection and machine learning method using Landsat and MODIS images</a><p>Zhuting Tan, <strong>Zhenyu Tan</strong>, Juhua Luo, Hongtao Duan</p><p><cite>Geo-spatial Information Science</cite>, 2024, 27(6): 1767–1784</p></div></li>
+                    </ol>
+                    <h4 class="paper-year">2023</h4>
+                    <ol class="papers">
+                        <li class="paper"><div lang="en"><a href="https://doi.org/10.1016/j.jag.2023.103421" target="_blank" rel="noopener">A three-step machine learning approach for algal bloom detection using stationary RGB camera images</a><p><strong>Zhenyu Tan</strong>, Chen Yang, Yinguo Qiu, Wei Jia, Chenxi Gao, Hongtao Duan</p><p><cite>International Journal of Applied Earth Observation and Geoinformation</cite>, 2023, 122: 103421</p></div></li>
+                        <li class="paper"><div lang="en"><a href="https://doi.org/10.1109/jstars.2023.3310162" target="_blank" rel="noopener">A Comparative Analysis of Machine Learning Methods for Algal Bloom Detection Using Remote Sensing Images</a><p>Chen Yang, <strong>Zhenyu Tan</strong>, Yimin Li, Ming Shen, Hongtao Duan</p><p><cite>IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing</cite>, 2023, 16: 7953–7967</p></div></li>
+                        <li class="paper"><div lang="en"><a href="https://doi.org/10.1016/j.ejrs.2023.06.010" target="_blank" rel="noopener">Monitoring vegetation dynamics (2010–2020) in Shengnongjia Forestry District with cloud-removed MODIS NDVI series by a spatio-temporal reconstruction method</a><p>Shuang Li, Liang Xu, Jiajia Chen, Yazhen Jiang, Shuying Sun, Shaohuai Yu, <strong>Zhenyu Tan</strong>, Xinghua Li</p><p><cite>The Egyptian Journal of Remote Sensing and Space Sciences</cite>, 2023, 26(3): 527–543</p></div></li>
+                    </ol>
+                    <h4 class="paper-year">2022</h4>
+                    <ol class="papers">
+                        <li class="paper"><div lang="zh-CN"><a href="https://doi.org/10.11867/j.issn.1001-8166.2022.064" target="_blank" rel="noopener">基于多源卫星的滇池藻华提取机器学习算法研究</a><p>李一民，<strong>谭振宇</strong>，杨辰，何峰，孟迪，罗菊花，段洪涛</p><p><cite>地球科学进展</cite>, 2022, 37(11): 1141–1156</p></div></li>
+                        <li class="paper"><div lang="en"><a href="https://doi.org/10.3390/rs14133094" target="_blank" rel="noopener">Remote Estimation of Water Clarity and Suspended Particulate Matter in Qinghai Lake from 2001 to 2020 Using MODIS Images</a><p><strong>Zhenyu Tan</strong>, Zhigang Cao, Ming Shen, Jun Chen, Qingjun Song, Hongtao Duan</p><p><cite>Remote Sensing</cite>, 2022, 14(13): 3094</p></div></li>
+                        <li class="paper"><div lang="en"><a href="https://doi.org/10.1109/tgrs.2022.3145086" target="_blank" rel="noopener">A Robust Model for MODIS and Landsat Image Fusion Considering Input Noise</a><p><strong>Zhenyu Tan</strong>, Meiling Gao, Jun Yuan, Liangcun Jiang, Hongtao Duan</p><p><cite>IEEE Transactions on Geoscience and Remote Sensing</cite>, 2022, 60: 1–17</p></div></li>
+                    </ol>
                 </div>
 
                 <!-- Books Tab -->
@@ -583,10 +434,10 @@
     </div>
 </section>
 </div>
-        <div id="section-students" class="mt-16"><!-- Section: Students -->
+        <div id="section-students"><!-- Section: Students -->
 <section id="students" class="scroll-mt-32">
-    <div class="glass-card p-8 md:p-12 rounded-lg border border-white/60 shadow-xl">
-        <div class="flex items-center space-x-4 mb-6">
+    <div class="glass-card overflow-hidden">
+        <div class="flex items-center space-x-4 border-b">
             <div class="w-12 h-12 rounded-lg bg-emerald-500/10 flex items-center justify-center border border-emerald-200">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
@@ -632,35 +483,27 @@
                 <div id="tab-students-list" class="tab-content block space-y-8">
                     <h3 class="text-2xl font-bold text-slate-900 border-b border-slate-200 pb-4 mb-6">学生列表</h3>
 
-                    <!-- Current Students Section -->
-                    <div class="space-y-4">
-                        <h4 class="text-xl font-bold text-blue-600 flex items-center">
-                            <span class="mr-2">📚</span>
-                            在读学生
-                        </h4>
-                        <div>
-                            <h5 class="text-md font-semibold text-emerald-600 mb-3">硕士在读</h5>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                                <div class="p-4 rounded-lg bg-blue-50/60 border border-blue-200/60">
-                                    <p class="text-slate-800 font-medium">陈沛新</p>
-                                </div>
-                                <div class="p-4 rounded-lg bg-blue-50/60 border border-blue-200/60">
-                                    <p class="text-slate-800 font-medium">刘家彤</p>
-                                </div>
-                                <div class="p-4 rounded-lg bg-blue-50/60 border border-blue-200/60">
-                                    <p class="text-slate-800 font-medium">耿丹</p>
-                                </div>
-                                <div class="p-4 rounded-lg bg-blue-50/60 border border-blue-200/60">
-                                    <p class="text-slate-800 font-medium">李幸泽</p>
-                                </div>
+                    <div>
+                        <h4 class="text-xl font-bold text-blue-600 mb-4">硕士在读</h4>
+                        <dl class="cohorts">
+                            <div>
+                                <dt>三年级</dt>
+                                <dd>陈沛新</dd>
                             </div>
-                        </div>
+                            <div>
+                                <dt>二年级</dt>
+                                <dd>刘家彤</dd><dd>耿丹</dd><dd>李幸泽</dd>
+                            </div>
+                            <div>
+                                <dt>一年级</dt>
+                                <dd>张鸿怡</dd><dd>徐明</dd><dd>同思涵</dd><dd>张佳慧</dd>
+                            </div>
+                        </dl>
                     </div>
 
                     <!-- Graduated Students Section -->
                     <div class="space-y-4">
                         <h4 class="text-xl font-bold text-slate-600 flex items-center">
-                            <span class="mr-2">🎓</span>
                             毕业学生
                         </h4>
                         <div class="space-y-4">
@@ -703,106 +546,39 @@
                     </div>
                 </div>
 
-                <!-- Publications Tab -->
-                <div id="tab-students-pubs" class="tab-content hidden space-y-6">
-                    <h3 class="text-2xl font-bold text-slate-900 border-b border-slate-200 pb-4 mb-6">学生论文发表</h3>
-                    <div class="space-y-4">
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60 hover:bg-white/60 transition-colors">
-                            <p class="text-slate-800 font-medium leading-relaxed">He J,
-                                <span class="font-bold">Tan
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Z</span>, Li J, et al. A multi-rule index to extract brine shrimp from satellite
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            imagery: a case study in Ebinur Lake, China.
-                                <span class="text-blue-600">Big Earth
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Data</span>, 2025.</p>
-                            <div class="flex gap-2 mt-2">
-                                <span class="text-[10px] bg-emerald-50 text-emerald-600 px-1.5 py-0.5 rounded border border-emerald-100 font-bold">中科院一区
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                TOP</span>
-                            </div>
-                        </div>
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60 hover:bg-white/60 transition-colors">
-                            <p class="text-slate-800 font-medium leading-relaxed">Wang N,
-                                <span class="font-bold">Tan
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Z</span>, Yang C, et al. A Deep Learning Approach for Extracting Cyanobacterial
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            Blooms in Eutrophic Lakes from Satellite Imagery.
-                                <span class="text-blue-600">IEEE
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                JSTARS</span>, 2025.</p>
-                            <div class="flex gap-2 mt-2">
-                                <span class="text-[10px] bg-blue-50 text-blue-600 px-1.5 py-0.5 rounded border border-blue-100 font-bold">中科院二区</span>
-                            </div>
-                        </div>
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60 hover:bg-white/60 transition-colors">
-                            <p class="text-slate-800 font-medium leading-relaxed">Tan Z,
-                                <span class="font-bold">Tan
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Z</span>, Luo J, et al. Mapping 30-m cotton areas based on an automatic sample
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            selection and machine learning method.
-                                <span class="text-blue-600">Geo-Spatial
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Information Science</span>, 2024.</p>
-                            <div class="flex gap-2 mt-2">
-                                <span class="text-[10px] bg-emerald-50 text-emerald-600 px-1.5 py-0.5 rounded border border-emerald-100 font-bold">中科院一区</span>
-                            </div>
-                        </div>
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60 hover:bg-white/60 transition-colors">
-                            <p class="text-slate-800 font-medium leading-relaxed">Tan Z,
-                                <span class="font-bold">Tan
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Z</span>, Huan H, et al. Integration of Landsat and MODIS Imagery for Mapping 30-m
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            Cotton Cultivation Areas in Xinjiang, China from 2000 to 2020.
-                                <span class="text-blue-600">Chinese Geographical Science</span>, 2026.</p>
-                            <div class="flex gap-2 mt-2">
-                                <span class="text-[10px] bg-blue-50 text-blue-600 px-1.5 py-0.5 rounded border border-blue-100 font-bold">中科院二区</span>
-                            </div>
-                        </div>
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60 hover:bg-white/60 transition-colors">
-                            <p class="text-slate-800 font-medium leading-relaxed">Yang C,
-                                <span class="font-bold">Tan
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Z</span>, Li Y, et al. Unlocking the Potential of Multi-source Satellites for
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            Harmonized Algal Bloom Detection in Plateau Lakes.
-                                <span class="text-blue-600">IEEE
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                GRSL</span>, 2025.</p>
-                            <div class="flex gap-2 mt-2">
-                                <span class="text-[10px] bg-blue-50 text-blue-600 px-1.5 py-0.5 rounded border border-blue-100 font-bold">中科院三区</span>
-                            </div>
-                        </div>
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60 hover:bg-white/60 transition-colors">
-                            <p class="text-slate-800 font-medium leading-relaxed">Yang C,
-                                <span class="font-bold">Tan
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                Z</span>, Li Y, et al. A comparative analysis of machine learning methods for algal
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            Bloom detection using remote sensing images.
-                                <span class="text-blue-600">IEEE
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                JSTARS</span>, 2023.</p>
-                            <div class="flex gap-2 mt-2">
-                                <span class="text-[10px] bg-emerald-50 text-emerald-600 px-1.5 py-0.5 rounded border border-emerald-100 font-bold">中科院二区
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                TOP</span>
-                            </div>
-                        </div>
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60 hover:bg-white/60 transition-colors">
-                            <p class="text-slate-800 font-medium leading-relaxed">Li S, Xu L, Chen J, et al. Monitoring
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                vegetation dynamics (2010-2020) in Shengnongjia Forestry District by a spatio-temporal
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                reconstruction method.
-                                <span class="text-blue-600">EJRS</span>, 2023.</p>
-                            <div class="flex gap-2 mt-2">
-                                <span class="text-[10px] bg-blue-50 text-blue-600 px-1.5 py-0.5 rounded border border-blue-100 font-bold">中科院三区</span>
-                            </div>
-                        </div>
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60 hover:bg-white/60 transition-colors">
-                            <p class="text-slate-800 font-medium leading-relaxed">李一民,
-                                <span class="font-bold">谭振宇</span>, 杨辰, 等. 基于多源卫星的滇池藻华提取机器学习算法研究.
-                                <span class="text-blue-600">地球科学进展</span>, 2022.</p>
-                            <div class="flex gap-2 mt-2">
-                                <span class="text-[10px] bg-slate-50 text-slate-600 px-1.5 py-0.5 rounded border border-slate-100 font-bold">CSCD
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                / 北大核心</span>
-                            </div>
-                        </div>
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60 hover:bg-white/60 transition-colors">
-                            <p class="text-slate-800 font-medium leading-relaxed">张凯然,
-                                <span class="font-bold">谭振宇</span>, 高美玲. 2002-2022年新疆大中型湖泊表面温度变化时空分析.
-                                <span class="text-blue-600">测绘地理信息</span>, 2025.</p>
-                            <div class="flex gap-2 mt-2">
-                                <span class="text-[10px] bg-slate-50 text-slate-600 px-1.5 py-0.5 rounded border border-slate-100 font-bold">CSCD
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                / 北大核心</span>
-                                <span class="text-[10px] bg-slate-50 text-slate-600 px-1.5 py-0.5 rounded border border-slate-100 font-bold">本科生第一作者</span>
-                            </div>
-                        </div>
-                    </div>
+                <div id="tab-students-pubs" class="tab-content hidden">
+                    <h3>学生论文发表</h3>
+                    <p class="paper-scope">学生第一作者，谭振宇通讯作者 · 期刊论文11篇</p>
+                    <p class="paper-note">收录2022—2026年网络首发的论文，按正式出版年份排列。</p>
+                    <h4 class="paper-year">网络首发</h4>
+                    <ol class="papers">
+                        <li class="paper"><div lang="zh-CN"><a href="https://jlakes.alljournals.cn/hpkx/article/abstract/HP266292" target="_blank" rel="noopener">多源遥感数据协同的2014-2025年滇池蓝藻水华监测</a><p><strong>耿丹</strong>，王楠，谭竹婷，<strong>谭振宇</strong>，段洪涛</p><p><cite>湖泊科学</cite>, 2027, 39(3)（2026年9月18日网络首发）</p></div></li>
+                    </ol>
+                    <h4 class="paper-year">2026</h4>
+                    <ol class="papers">
+                        <li class="paper"><div lang="zh-CN"><a href="https://doi.org/10.12118/j.issn.1000-6060.2025.835" target="_blank" rel="noopener">2021—2023年新疆中北部典型湖泊水环境特征</a><p><strong>刘家彤</strong>，杨辰，沈明，李均力，段洪涛，<strong>谭振宇</strong></p><p><cite>干旱区地理</cite>, 2026, 49(11): 2215–2228</p></div></li>
+                        <li class="paper"><div lang="en"><a href="https://doi.org/10.1109/jstars.2026.3715829" target="_blank" rel="noopener">Assessing the DINEOF Algorithm for Spatiotemporal Reconstruction of Multisource Remote Sensing Data in Inland Lakes: A Case Study of Lake Dianchi</a><p><strong>Peixin Chen</strong>, <strong>Zhenyu Tan</strong>, Zhuting Tan, Zhigang Cao</p><p><cite>IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing</cite>, 2026, 19: 24670–24685</p></div><span class="first-author">第一作者：陈沛新</span></li>
+                        <li class="paper"><div lang="en"><a href="https://doi.org/10.1007/s11769-025-1588-0" target="_blank" rel="noopener">Integration of Landsat and MODIS Imagery for Mapping 30-m Cotton Cultivation Areas in Xinjiang, China from 2000 to 2020</a><p><strong>Zhuting Tan</strong>, <strong>Zhenyu Tan</strong>, Hongtao Duan, Kaili Zhang</p><p><cite>Chinese Geographical Science</cite>, 2026, 36(1): 97–108</p></div><span class="first-author">第一作者：谭竹婷</span></li>
+                    </ol>
+                    <h4 class="paper-year">2025</h4>
+                    <ol class="papers">
+                        <li class="paper"><div lang="en"><a href="https://doi.org/10.1109/jstars.2025.3571766" target="_blank" rel="noopener">A Deep Learning Approach for Extracting Cyanobacterial Blooms in Eutrophic Lakes From Satellite Imagery</a><p><strong>Nan Wang</strong>, <strong>Zhenyu Tan</strong>, Chen Yang, Jinge Ma, Hongtao Duan</p><p><cite>IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing</cite>, 2025, 18: 13719–13732</p></div><span class="first-author">第一作者：王楠</span></li>
+                        <li class="paper"><div lang="en"><a href="https://doi.org/10.1080/20964471.2025.2490407" target="_blank" rel="noopener">A multi-rule index to extract brine shrimp from satellite imagery: a case study in Ebinur Lake, China</a><p><strong>Jingchen He</strong>, <strong>Zhenyu Tan</strong>, Junli Li, Bo Jiang, Hongtao Duan</p><p><cite>Big Earth Data</cite>, 2025, 9(2): 298–320</p></div><span class="first-author">第一作者：何靖晨</span></li>
+                        <li class="paper"><div lang="en"><a href="https://doi.org/10.1109/lgrs.2025.3554486" target="_blank" rel="noopener">Unlocking the Potential of Multisource Satellites for Harmonized Algal Bloom Detection in Plateau Lakes</a><p><strong>Chen Yang</strong>, <strong>Zhenyu Tan</strong>, Yimin Li, Hongtao Duan</p><p><cite>IEEE Geoscience and Remote Sensing Letters</cite>, 2025, 22: 1–5</p></div><span class="first-author">第一作者：杨辰</span></li>
+                        <li class="paper"><div lang="zh-CN"><a href="https://chxg.cbpt.cnki.net/portal/journal/portal/client/paper/feef7b9169b4b655293ac54f121141b6" target="_blank" rel="noopener">2002-2022年新疆大中型湖泊表面温度变化时空分析</a><p><strong>张凯然</strong>，<strong>谭振宇</strong>，高美玲</p><p><cite>测绘地理信息</cite>, 2025, 50(2): 95–101</p></div><span class="first-author">本科生第一作者</span></li>
+                    </ol>
+                    <h4 class="paper-year">2024</h4>
+                    <ol class="papers">
+                        <li class="paper"><div lang="en"><a href="https://doi.org/10.1080/10095020.2023.2275622" target="_blank" rel="noopener">Mapping 30-m cotton areas based on an automatic sample selection and machine learning method using Landsat and MODIS images</a><p><strong>Zhuting Tan</strong>, <strong>Zhenyu Tan</strong>, Juhua Luo, Hongtao Duan</p><p><cite>Geo-spatial Information Science</cite>, 2024, 27(6): 1767–1784</p></div><span class="first-author">第一作者：谭竹婷</span></li>
+                    </ol>
+                    <h4 class="paper-year">2023</h4>
+                    <ol class="papers">
+                        <li class="paper"><div lang="en"><a href="https://doi.org/10.1109/jstars.2023.3310162" target="_blank" rel="noopener">A Comparative Analysis of Machine Learning Methods for Algal Bloom Detection Using Remote Sensing Images</a><p><strong>Chen Yang</strong>, <strong>Zhenyu Tan</strong>, Yimin Li, Ming Shen, Hongtao Duan</p><p><cite>IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing</cite>, 2023, 16: 7953–7967</p></div><span class="first-author">第一作者：杨辰</span></li>
+                    </ol>
+                    <h4 class="paper-year">2022</h4>
+                    <ol class="papers">
+                        <li class="paper"><div lang="zh-CN"><a href="https://doi.org/10.11867/j.issn.1001-8166.2022.064" target="_blank" rel="noopener">基于多源卫星的滇池藻华提取机器学习算法研究</a><p><strong>李一民</strong>，<strong>谭振宇</strong>，杨辰，何峰，孟迪，罗菊花，段洪涛</p><p><cite>地球科学进展</cite>, 2022, 37(11): 1141–1156</p></div></li>
+                    </ol>
                 </div>
 
                 <!-- Awards Tab -->
@@ -863,7 +639,7 @@
     </div>
 </section>
 </div>
-        <div id="section-admissions" class="mt-16"><!-- Section: Admissions -->
+        <div id="section-admissions"><!-- Section: Admissions -->
 <section id="admissions" class="scroll-mt-32">
     <div class="glass-card p-8 md:p-12 rounded-lg border border-white/60 shadow-xl space-y-6">
         <div class="flex items-center space-x-4">
@@ -879,7 +655,7 @@
             <h3 class="text-xl font-semibold text-slate-900">研究生招生</h3>
             <div class="grid md:grid-cols-2 gap-8">
                 <div class="space-y-3 leading-relaxed md:self-center">
-                    <p class="text-justify">现为硕士生导师一枚，专硕学硕均可招收。热忱欢迎对<span class="font-semibold text-blue-600">遥感大数据处理</span>、<span class="font-semibold text-emerald-600">智能环境监测与应用</span>、<span class="font-semibold text-purple-600">GIS设计与开发</span>方面感兴趣的同学咨询报考！（我面试看中学生的自主探索和动手能力，分数重要但也不重要）</p>
+                    <p class="text-justify">招收地图学与地理信息系统学硕、环境工程专硕和地理学博士。热忱欢迎对<span class="font-semibold text-blue-600">遥感大数据处理</span>、<span class="font-semibold text-emerald-600">智能环境监测与应用</span>、<span class="font-semibold text-purple-600">GIS设计与开发</span>方面感兴趣的同学咨询报考！（我面试看中学生的自主探索和动手能力，分数重要但也不重要）</p>
                     <p class="text-justify text-slate-800 font-medium">本人热心指导学生，从来不抢学生一作！热爱钻研、勤奋踏实、有上进心的学生热烈欢迎，想混学历的非诚勿扰！（懒得要死又情绪化的宝子就不要互相伤害了）</p>
                     <p class="text-justify text-slate-600">当然，也欢迎学有余力的本科生加入课题组，提升自己动手解决实际问题的能力，体验做研究的苦与乐！（本科期间想要参与科研项目或发表论文的可以进组一探究竟）</p>
                 </div>
@@ -912,7 +688,7 @@
         </div>
     </section>
 </div>
-        <div id="section-social" class="mt-16"><!-- Section: Social Media -->
+        <div id="section-social"><!-- Section: Social Media -->
 <section id="social" class="scroll-mt-32">
     <div class="glass-card p-8 md:p-12 rounded-lg border border-white/60 shadow-xl space-y-6">
         <div class="flex items-center space-x-4">
@@ -995,7 +771,7 @@
         </div>
     </div>
 </section></div>
-        <div id="section-english" class="mt-16"><!-- Section: English Profile -->
+        <div id="section-english"><!-- Section: English Profile -->
 <section id="english" class="scroll-mt-32">
     <div class="glass-card p-8 md:p-12 rounded-lg border border-white/60 shadow-xl space-y-6">
         <div class="flex items-center space-x-4">
@@ -1009,7 +785,7 @@
                 <h3 class="text-xl font-semibold text-slate-900 mb-3">About Me</h3>
                 <div class="p-5 rounded-lg bg-blue-50/60 border border-blue-200/60">
                     <p class="my-1 text-justify">
-                        I am currently an Associate Professor and Master's Supervisor at the Department of Remote Sensing and Geographic Information Science, School of Urban and Environmental Sciences, Northwest University, China.
+                        I am an Associate Professor and supervise both master’s and doctoral students in the Department of Remote Sensing and Geographic Information Science, School of Urban and Environmental Sciences, Northwest University, China.
                     </p>
                     <p class="my-1 text-justify">
                         I received my Ph.D. in Photogrammetry and Remote Sensing from Wuhan University in 2019. During my doctoral studies (2017-2019), I was a visiting student at the Center for Spatial Information Science and Systems, George Mason University.
@@ -1061,7 +837,7 @@
 </div>
     </main>
 
-    <footer class="py-10 text-center text-slate-400 text-sm border-t border-slate-200 bg-white/10 backdrop-blur">
+    <footer class="site-footer text-sm">
         <p>&copy;&nbsp;<span id="current-year"></span>&nbsp;&nbsp;谭振宇&nbsp;个人主页&nbsp;&nbsp;版权所有</p>
     </footer>
 
