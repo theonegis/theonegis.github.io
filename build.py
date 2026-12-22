@@ -49,13 +49,17 @@ def render_publications(papers, students=False):
             continue
         selected.append(paper)
 
-    title = '学生论文发表' if students else '论文发表'
-    roles = '学生第一作者，谭振宇通讯作者' if students else '第一作者或通讯作者'
-    lines = [
-        f'<h3>{title}</h3>',
-        f'<p class="paper-scope">{roles} · 期刊论文{len(selected)}篇</p>',
-        f'<p class="paper-note">收录{YEAR_MIN}—{YEAR_MAX}年网络首发的论文，按正式出版年份排列。</p>',
-    ]
+    if students:
+        lines = [
+            '<h3>学生论文发表</h3>',
+            f'<p class="paper-scope">学生第一作者，谭振宇通讯作者 · 期刊论文{len(selected)}篇</p>',
+            f'<p class="paper-note">收录{YEAR_MIN}—{YEAR_MAX}年网络首发的论文，按正式出版年份排列。</p>',
+        ]
+    else:
+        lines = [
+            '<h3>论文发表<small class="inline-block text-sm font-normal text-slate-600">'
+            '（近五年第一/通讯作者）</small></h3>'
+        ]
     selected.sort(key=lambda p: p['year'], reverse=True)
     for year, group in groupby(selected, key=lambda p: '网络首发' if p.get('in_press') else p['year']):
         lines.append(f'<h4 class="paper-year">{year}</h4>')
