@@ -336,63 +336,64 @@
                 </div>
 
                 <!-- Books Tab -->
-                <div id="tab-res-books" class="tab-content hidden space-y-6">
-                    <div class="space-y-4">
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60 flex flex-col sm:flex-row items-center gap-5">
-                            <img src="resources/bookcover.png" width="591" height="804" loading="lazy"
-                                class="w-28 h-auto shrink-0" alt="《Python空间数据处理》封面">
-                            <div class="text-sm text-slate-700 space-y-2">
-                                <h4 class="text-base font-bold text-emerald-700">《Python空间数据处理》</h4>
-                                <p>谭振宇、高美玲 编著</p>
-                                <p>电子工业出版社，2026年3月，288页</p>
-                                <p>ISBN 9787121522789</p>
-                                <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1">
-                                    <a href="https://cbjj.phei.com.cn/module/goods/wssd_content.jsp?bookid=69683"
-                                        target="_blank" rel="noopener" class="text-blue-700 hover:underline">简介与目录</a>
-                                    <a href="https://item.jd.com/10219366520507.html" target="_blank" rel="noopener"
-                                        class="inline-flex items-center gap-1 text-red-700 hover:underline">
-                                        <img src="resources/jd.png" width="18" height="18" alt="">京东购买（可能需登录）
-                                    </a>
+                <div id="tab-res-books" class="tab-content hidden">
+                    <div class="book-grid">
+                        <article class="book-card">
+                            <div class="book-body">
+                                <img src="resources/bookcover.png" width="591" height="804" loading="lazy"
+                                    class="book-cover" alt="《Python空间数据处理》封面">
+                                <div>
+                                    <p class="book-type">中文教材</p>
+                                    <h4>《Python空间数据处理》</h4>
+                                    <p>谭振宇、高美玲 编著</p>
+                                    <p>电子工业出版社，2026年3月，288页</p>
+                                    <p>ISBN 9787121522789</p>
                                 </div>
                             </div>
-                        </div>
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60">
-                            <h4 class="font-bold text-slate-800">Comprehensive Geographic Information Systems</h4>
-                            <p class="text-sm text-slate-700 mt-1">1.06 GIS Databases and NoSQL Databases, Elsevier,
-                                                                                                2017</p>
-                            <p class="text-xs text-slate-400 mt-1">（外文专著章节）</p>
-                        </div>
+                            <div class="book-footer">
+                                <a href="https://cbjj.phei.com.cn/module/goods/wssd_content.jsp?bookid=69683"
+                                    target="_blank" rel="noopener" class="text-blue-700 hover:underline">简介与目录</a>
+                                <a href="https://item.jd.com/10219366520507.html" target="_blank" rel="noopener"
+                                    class="inline-flex items-center gap-1 text-red-700 hover:underline">
+                                    <img src="resources/jd.png" width="18" height="18" alt="">京东购买（可能需登录）
+                                </a>
+                            </div>
+                        </article>
+                        <article class="book-card">
+                            <div class="book-body">
+                                <div>
+                                    <p class="book-type">外文专著章节</p>
+                                    <h4 lang="en">Comprehensive Geographic Information Systems</h4>
+                                    <p>Elsevier，2017年</p>
+                                </div>
+                            </div>
+                            <p class="book-footer" lang="en"><strong>1.06</strong> GIS Databases and NoSQL Databases</p>
+                        </article>
                     </div>
                 </div>
 
                 <!-- Honors Tab -->
-                <div id="tab-res-honors" class="tab-content hidden space-y-6">
-                    <div class="space-y-4">
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60">
-                            <div class="flex items-start space-x-3">
-                                <span class="text-2xl">🥇</span>
-                                <div>
-                                    <h4 class="font-bold text-amber-600">地理信息科技进步奖 一等奖</h4>
-                                    <p class="text-sm text-slate-600 mt-1">2026年 · 中国地理信息产业协会</p>
-                                </div>
+                <div id="tab-res-honors" class="tab-content hidden">
+                    <div class="award-grid">
+                        <div class="award-card">
+                            <span class="text-2xl" aria-hidden="true">🥇</span>
+                            <div>
+                                <h4 class="font-bold text-amber-600">地理信息科技进步奖 一等奖</h4>
+                                <p class="text-sm text-slate-600 mt-1">2026年 · 中国地理信息产业协会</p>
                             </div>
                         </div>
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60">
-                            <div class="flex items-start space-x-3">
-                                <span class="text-2xl">🏆</span>
-                                <div>
-                                    <h4 class="font-bold text-amber-600">入选西北大学“启航计划”青年人才项目</h4>
-                                    <p class="text-sm text-slate-600 mt-1">2025年</p>
-                                </div>
+                        <div class="award-card">
+                            <span class="text-2xl" aria-hidden="true">🏆</span>
+                            <div>
+                                <h4 class="font-bold text-amber-600">入选西北大学“启航计划”青年人才项目</h4>
+                                <p class="text-sm text-slate-600 mt-1">2025年</p>
                             </div>
                         </div>
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60">
-                            <div class="flex items-start space-x-3">
-                                <span class="text-2xl">🥇</span>
-                                <div>
-                                    <h4 class="font-bold text-amber-600">地理信息科技进步奖 一等奖</h4>
-                                    <p class="text-sm text-slate-600 mt-1">2023年 · 中国地理信息产业协会</p>
-                                </div>
+                        <div class="award-card">
+                            <span class="text-2xl" aria-hidden="true">🥇</span>
+                            <div>
+                                <h4 class="font-bold text-amber-600">地理信息科技进步奖 一等奖</h4>
+                                <p class="text-sm text-slate-600 mt-1">2023年 · 中国地理信息产业协会</p>
                             </div>
                         </div>
                     </div>
@@ -532,62 +533,58 @@
                 </div>
 
                 <!-- Awards Tab -->
-                <div id="tab-students-awards" class="tab-content hidden space-y-6">
-                    <div class="space-y-4">
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60">
-                            <div class="flex items-start space-x-3">
-                                <span class="text-2xl">🥈</span>
-                                <div>
-                                    <h4 class="font-bold text-slate-700">中国国际大学生创新大赛陕西省银奖</h4>
-                                    <p class="text-sm text-slate-600 mt-1">2026年</p>
-                                </div>
+                <div id="tab-students-awards" class="tab-content hidden">
+                    <div class="award-grid">
+                        <div class="award-card">
+                            <span class="text-2xl" aria-hidden="true">🥈</span>
+                            <div>
+                                <h4 class="font-bold text-slate-700">中国国际大学生创新大赛陕西省银奖</h4>
+                                <p class="text-sm text-slate-600 mt-1">2026年</p>
                             </div>
                         </div>
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60">
-                            <div class="flex items-start space-x-3">
-                                <span class="text-2xl">🥇</span>
-                                <div>
-                                    <h4 class="font-bold text-emerald-600">第十二届全国大学生GIS应用技能大赛 一等奖</h4>
-                                    <p class="text-sm text-slate-600 mt-1">2023年 · 优秀指导教师</p>
-                                </div>
+                        <div class="award-card">
+                            <span class="text-2xl" aria-hidden="true">🥇</span>
+                            <div>
+                                <h4 class="font-bold text-emerald-600">第十二届全国大学生GIS应用技能大赛 一等奖</h4>
+                                <p class="text-sm text-slate-600 mt-1">2023年 · 优秀指导教师</p>
                             </div>
                         </div>
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60">
-                            <div class="flex items-start space-x-3">
-                                <span class="text-2xl">🥉</span>
-                                <div>
-                                    <h4 class="font-bold text-slate-700">第六届全国高校GIS青年教师讲课竞赛 三等奖</h4>
-                                    <p class="text-sm text-slate-600 mt-1">2021年</p>
-                                </div>
+                        <div class="award-card">
+                            <span class="text-2xl" aria-hidden="true">🥉</span>
+                            <div>
+                                <h4 class="font-bold text-slate-700">第六届全国高校GIS青年教师讲课竞赛 三等奖</h4>
+                                <p class="text-sm text-slate-600 mt-1">2021年</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Teaching Tab -->
-                <div id="tab-students-teaching" class="tab-content hidden space-y-6">
-                    <div class="space-y-6">
-                        <div>
-                            <h4 class="text-lg font-bold text-blue-600 mb-3">本科生课程</h4>
-                            <div class="alumni grid grid-cols-1 md:grid-cols-2 gap-3">
-                                <div class="p-4 rounded-lg bg-white/40 border border-white/60">
-                                    <p class="text-slate-800 font-medium">时空大数据与人工智能</p>
-                                </div>
-                                <div class="p-4 rounded-lg bg-white/40 border border-white/60">
-                                    <p class="text-slate-800 font-medium">WebGIS技术与服务</p>
-                                </div>
-                            </div>
+                <div id="tab-students-teaching" class="tab-content hidden">
+                    <div class="course-grid">
+                        <div class="course-group">
+                            <h4>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                                    <path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/>
+                                </svg>
+                                本科生课程
+                            </h4>
+                            <ol>
+                                <li>时空大数据与人工智能</li>
+                                <li>WebGIS技术与服务</li>
+                            </ol>
                         </div>
-                        <div>
-                            <h4 class="text-lg font-bold text-purple-600 mb-3">研究生课程</h4>
-                            <div class="alumni grid grid-cols-1 md:grid-cols-2 gap-3">
-                                <div class="p-4 rounded-lg bg-white/40 border border-white/60">
-                                    <p class="text-slate-800 font-medium">GIS程序设计与开发</p>
-                                </div>
-                                <div class="p-4 rounded-lg bg-white/40 border border-white/60">
-                                    <p class="text-slate-800 font-medium">GIS空间分析理论与方法</p>
-                                </div>
-                            </div>
+                        <div class="course-group graduate">
+                            <h4>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+                                    <path d="m1.5 9 10.5-5 10.5 5L12 14 1.5 9ZM5 11v6c4 3 10 3 14 0v-6m3.5-2v7"/>
+                                </svg>
+                                研究生课程
+                            </h4>
+                            <ol>
+                                <li>GIS程序设计与开发</li>
+                                <li>GIS空间分析理论与方法</li>
+                            </ol>
                         </div>
                     </div>
                 </div>
@@ -659,10 +656,10 @@
             </div>
             <h2 class="text-3xl font-bold text-slate-900">社交媒体</h2>
         </div>
-        <div class="panel-body grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+        <div class="panel-body grid grid-cols-3 gap-2 sm:gap-4">
             <!-- Google Scholar -->
             <a href="https://scholar.google.com/citations?user=CLpkU_cAAAAJ" target="_blank"
-                class="group p-6 rounded-lg bg-white/40 border border-white/60 hover:bg-white/60 hover:border-blue-200 transition-all duration-200 flex flex-col items-center space-y-3">
+                class="group px-1 py-4 sm:p-6 rounded-lg bg-white/40 border border-white/60 hover:bg-white/60 hover:border-blue-200 transition-all duration-200 flex flex-col items-center space-y-3">
                 <div
                     class="w-12 h-12 rounded-full bg-blue-500/10 flex items-center justify-center group-hover:bg-blue-500/20 transition-colors">
                     <svg class="w-7 h-7 text-blue-600" viewBox="0 0 24 24" fill="currentColor">
@@ -675,7 +672,7 @@
 
             <!-- Bilibili -->
             <a href="https://space.bilibili.com/1078671754" target="_blank"
-                class="group p-6 rounded-lg bg-white/40 border border-white/60 hover:bg-white/60 hover:border-pink-200 transition-all duration-200 flex flex-col items-center space-y-3">
+                class="group px-1 py-4 sm:p-6 rounded-lg bg-white/40 border border-white/60 hover:bg-white/60 hover:border-pink-200 transition-all duration-200 flex flex-col items-center space-y-3">
                 <div
                     class="w-12 h-12 rounded-full bg-pink-500/10 flex items-center justify-center group-hover:bg-pink-500/20 transition-colors">
                     <svg class="w-7 h-7 text-pink-500" viewBox="0 0 24 24" fill="currentColor">
@@ -688,7 +685,7 @@
 
             <!-- GitHub -->
             <a href="https://github.com/theonegis" target="_blank"
-                class="group p-6 rounded-lg bg-white/40 border border-white/60 hover:bg-white/60 hover:border-slate-300 transition-all duration-200 flex flex-col items-center space-y-3">
+                class="group px-1 py-4 sm:p-6 rounded-lg bg-white/40 border border-white/60 hover:bg-white/60 hover:border-slate-300 transition-all duration-200 flex flex-col items-center space-y-3">
                 <div
                     class="w-12 h-12 rounded-full bg-slate-500/10 flex items-center justify-center group-hover:bg-slate-500/20 transition-colors">
                     <svg class="w-7 h-7 text-slate-700" viewBox="0 0 24 24" fill="currentColor">
@@ -698,32 +695,6 @@
                 </div>
                 <span
                     class="text-sm font-medium text-slate-700 group-hover:text-slate-700 transition-colors">GitHub</span>
-            </a>
-
-            <!-- CSDN -->
-            <a href="https://blog.csdn.net/theonegis" target="_blank"
-                class="group p-6 rounded-lg bg-white/40 border border-white/60 hover:bg-white/60 hover:border-red-200 transition-all duration-200 flex flex-col items-center space-y-3">
-                <div
-                    class="w-12 h-12 rounded-full bg-red-500/10 flex items-center justify-center group-hover:bg-red-500/20 transition-colors overflow-hidden">
-                    <svg class="w-9 h-9" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="6" y="6" width="52" height="52" rx="12" fill="#ef4444" />
-                        <path d="M43 20
-       A16 16 0 1 0 43 44" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"
-                            stroke-linejoin="round" />
-                    </svg>
-                </div>
-                <span class="text-sm font-medium text-slate-700 group-hover:text-red-600 transition-colors">CSDN</span>
-            </a>
-
-            <!-- Book details -->
-            <a href="https://cbjj.phei.com.cn/module/goods/wssd_content.jsp?bookid=69683" target="_blank" rel="noopener"
-                aria-label="《Python空间数据处理》图书详情（电子工业出版社）"
-                class="group p-6 rounded-lg bg-white/40 border border-white/60 hover:bg-white/60 hover:border-emerald-200 transition-all duration-200 flex flex-col items-center space-y-3">
-                <div class="w-12 h-12 flex items-center justify-center">
-                    <img src="resources/bookcover.png" width="591" height="804" loading="lazy" class="h-12 w-auto" alt="">
-                </div>
-                <span
-                    class="text-sm font-medium text-slate-700 group-hover:text-emerald-700 transition-colors">图书详情</span>
             </a>
         </div>
     </div>

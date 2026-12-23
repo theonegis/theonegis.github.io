@@ -212,7 +212,11 @@ section > .glass-card {
 .bio-details p { display: flex; flex-direction: column; gap: .3rem; font-weight: 600; }
 .bio-details p span { color: var(--muted); font-weight: 400; font-size: .85rem; }
 .bio-details + div { padding-top: 1rem; border-top: 1px solid var(--line); line-height: 1.8; }
-.projects { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.projects, .book-grid, .award-grid, .course-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
 .projects > div {
   display: flex;
   flex-direction: column;
@@ -224,6 +228,59 @@ section > .glass-card {
 .projects h4 { color: #163959; }
 .projects > div > p { line-height: 1.7; }
 .projects > div > p:last-child { margin-top: auto; padding-top: .6rem; font-size: .83rem; }
+
+.award-card, .book-card {
+  display: flex;
+  gap: .8rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #f8fbfe;
+}
+.award-card { align-items: flex-start; }
+.award-card h4 { text-wrap: pretty; }
+.book-card {
+  container-type: inline-size;
+  flex-direction: column;
+  padding: 1.2rem;
+  background: linear-gradient(125deg, #fff, #f3f9ff 70%, #eefaf8);
+  box-shadow: 0 3px 9px #204a710d;
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.7;
+}
+.book-body { display: flex; align-items: flex-start; gap: 1rem; }
+.book-cover { flex: none; width: 5.75rem; height: auto; filter: drop-shadow(0 3px 4px #1737501a); }
+.book-type { font-size: .8rem; font-weight: 600; color: #00766c; }
+.book-card h4 {
+  margin: .25rem 0 .5rem;
+  color: #163959;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-wrap: balance;
+  overflow-wrap: normal;
+}
+.book-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem 1rem;
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding-top: .8rem;
+}
+.book-footer[lang="en"] { flex-wrap: nowrap; gap: .6rem; color: #243a52; }
+.book-footer strong { flex: none; white-space: nowrap; color: #00766c; }
+@container (max-width: 21rem) {
+  .book-body { gap: .75rem; }
+  .book-cover { width: 4.25rem; }
+  .book-card h4 { font-size: 1rem; }
+}
+@container (max-width: 16.5rem) {
+  .book-body { flex-direction: column; }
+  .book-cover { align-self: center; width: 5.75rem; }
+}
 .tab-content { overflow-wrap: anywhere; }
 .tab-content .text-slate-400 { color: #5c7089; }
 .tab-content .justify-between { flex-wrap: wrap; gap: .4rem; }
@@ -242,6 +299,48 @@ section > .glass-card {
 .cohorts dd { min-width: 3em; }
 .alumni > div { padding: .5rem 0; }
 #tab-students-list h4 { color: #163959; }
+
+.course-group {
+  --course-color: var(--accent);
+  --course-tint: #eaf3ff;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 3px 9px #204a710a;
+}
+.course-group.graduate { --course-color: #00766c; --course-tint: #e3f7f3; }
+.course-group h4 {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .9rem 1.2rem;
+  background: linear-gradient(110deg, var(--course-tint), #f8fbfe);
+  color: var(--course-color);
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+.course-group svg { width: 1.4rem; height: 1.4rem; }
+.course-group ol { padding: 0 1.2rem; list-style: none; counter-reset: course; }
+.course-group li {
+  counter-increment: course;
+  display: flex;
+  align-items: baseline;
+  gap: .75rem;
+  padding: .9rem 0;
+  color: #243a52;
+  font-weight: 500;
+}
+.course-group li + li { border-top: 1px solid var(--line); }
+.course-group li::before {
+  content: counter(course, decimal-leading-zero);
+  flex: 0 0 1.4rem;
+  text-align: center;
+  font-size: .8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--course-color);
+}
 
 /* Research years and student names share the same heading style. */
 .paper p { text-wrap: pretty; color: var(--muted); font-size: .88rem; line-height: 1.65; }
@@ -295,8 +394,8 @@ p + .paper-group { margin-top: 1rem; }
   .panel-header { padding: 1.15rem 1rem; }
   .tab-card .panel-header { flex-direction: column; align-items: stretch; padding: 1.15rem 1rem 1rem; gap: 1rem; border: 0; }
   .panel-tabs .tab-btn { flex: 1; padding: .65rem 0; font-size: clamp(.75rem, 3.55vw, .93rem); }
-  .projects { grid-template-columns: 1fr; }
-  .projects > div { padding: .9rem; }
+  .projects, .book-grid, .award-grid, .course-grid { grid-template-columns: 1fr; }
+  .projects > div, .book-card, .award-card { padding: .9rem; }
   .bio-details { grid-template-columns: repeat(3, 1fr); gap: 1rem .25rem; font-size: .93rem; }
   .bio-details p:last-child { grid-column: 1 / -1; }
   .paper-group { display: block; }

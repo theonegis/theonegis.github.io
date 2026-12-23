@@ -70,63 +70,64 @@
                 </div>
 
                 <!-- Books Tab -->
-                <div id="tab-res-books" class="tab-content hidden space-y-6">
-                    <div class="space-y-4">
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60 flex flex-col sm:flex-row items-center gap-5">
-                            <img src="resources/bookcover.png" width="591" height="804" loading="lazy"
-                                class="w-28 h-auto shrink-0" alt="《Python空间数据处理》封面">
-                            <div class="text-sm text-slate-700 space-y-2">
-                                <h4 class="text-base font-bold text-emerald-700">《Python空间数据处理》</h4>
-                                <p>谭振宇、高美玲 编著</p>
-                                <p>电子工业出版社，2026年3月，288页</p>
-                                <p>ISBN 9787121522789</p>
-                                <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1">
-                                    <a href="https://cbjj.phei.com.cn/module/goods/wssd_content.jsp?bookid=69683"
-                                        target="_blank" rel="noopener" class="text-blue-700 hover:underline">简介与目录</a>
-                                    <a href="https://item.jd.com/10219366520507.html" target="_blank" rel="noopener"
-                                        class="inline-flex items-center gap-1 text-red-700 hover:underline">
-                                        <img src="resources/jd.png" width="18" height="18" alt="">京东购买（可能需登录）
-                                    </a>
+                <div id="tab-res-books" class="tab-content hidden">
+                    <div class="book-grid">
+                        <article class="book-card">
+                            <div class="book-body">
+                                <img src="resources/bookcover.png" width="591" height="804" loading="lazy"
+                                    class="book-cover" alt="《Python空间数据处理》封面">
+                                <div>
+                                    <p class="book-type">中文教材</p>
+                                    <h4>《Python空间数据处理》</h4>
+                                    <p>谭振宇、高美玲 编著</p>
+                                    <p>电子工业出版社，2026年3月，288页</p>
+                                    <p>ISBN 9787121522789</p>
                                 </div>
                             </div>
-                        </div>
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60">
-                            <h4 class="font-bold text-slate-800">Comprehensive Geographic Information Systems</h4>
-                            <p class="text-sm text-slate-700 mt-1">1.06 GIS Databases and NoSQL Databases, Elsevier,
-                                                                                                2017</p>
-                            <p class="text-xs text-slate-400 mt-1">（外文专著章节）</p>
-                        </div>
+                            <div class="book-footer">
+                                <a href="https://cbjj.phei.com.cn/module/goods/wssd_content.jsp?bookid=69683"
+                                    target="_blank" rel="noopener" class="text-blue-700 hover:underline">简介与目录</a>
+                                <a href="https://item.jd.com/10219366520507.html" target="_blank" rel="noopener"
+                                    class="inline-flex items-center gap-1 text-red-700 hover:underline">
+                                    <img src="resources/jd.png" width="18" height="18" alt="">京东购买（可能需登录）
+                                </a>
+                            </div>
+                        </article>
+                        <article class="book-card">
+                            <div class="book-body">
+                                <div>
+                                    <p class="book-type">外文专著章节</p>
+                                    <h4 lang="en">Comprehensive Geographic Information Systems</h4>
+                                    <p>Elsevier，2017年</p>
+                                </div>
+                            </div>
+                            <p class="book-footer" lang="en"><strong>1.06</strong> GIS Databases and NoSQL Databases</p>
+                        </article>
                     </div>
                 </div>
 
                 <!-- Honors Tab -->
-                <div id="tab-res-honors" class="tab-content hidden space-y-6">
-                    <div class="space-y-4">
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60">
-                            <div class="flex items-start space-x-3">
-                                <span class="text-2xl">🥇</span>
-                                <div>
-                                    <h4 class="font-bold text-amber-600">地理信息科技进步奖 一等奖</h4>
-                                    <p class="text-sm text-slate-600 mt-1">2026年 · 中国地理信息产业协会</p>
-                                </div>
+                <div id="tab-res-honors" class="tab-content hidden">
+                    <div class="award-grid">
+                        <div class="award-card">
+                            <span class="text-2xl" aria-hidden="true">🥇</span>
+                            <div>
+                                <h4 class="font-bold text-amber-600">地理信息科技进步奖 一等奖</h4>
+                                <p class="text-sm text-slate-600 mt-1">2026年 · 中国地理信息产业协会</p>
                             </div>
                         </div>
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60">
-                            <div class="flex items-start space-x-3">
-                                <span class="text-2xl">🏆</span>
-                                <div>
-                                    <h4 class="font-bold text-amber-600">入选西北大学“启航计划”青年人才项目</h4>
-                                    <p class="text-sm text-slate-600 mt-1">2025年</p>
-                                </div>
+                        <div class="award-card">
+                            <span class="text-2xl" aria-hidden="true">🏆</span>
+                            <div>
+                                <h4 class="font-bold text-amber-600">入选西北大学“启航计划”青年人才项目</h4>
+                                <p class="text-sm text-slate-600 mt-1">2025年</p>
                             </div>
                         </div>
-                        <div class="p-4 rounded-lg bg-white/40 border border-white/60">
-                            <div class="flex items-start space-x-3">
-                                <span class="text-2xl">🥇</span>
-                                <div>
-                                    <h4 class="font-bold text-amber-600">地理信息科技进步奖 一等奖</h4>
-                                    <p class="text-sm text-slate-600 mt-1">2023年 · 中国地理信息产业协会</p>
-                                </div>
+                        <div class="award-card">
+                            <span class="text-2xl" aria-hidden="true">🥇</span>
+                            <div>
+                                <h4 class="font-bold text-amber-600">地理信息科技进步奖 一等奖</h4>
+                                <p class="text-sm text-slate-600 mt-1">2023年 · 中国地理信息产业协会</p>
                             </div>
                         </div>
                     </div>
